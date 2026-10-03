@@ -21,24 +21,6 @@ import CoalitionForm from "../../../components/technology-campus/CoalitionForm";
 import ProjectStages from "../../../components/technology-campus/ProjectStages";
 import TechnologyCampusFooter from "../../../components/technology-campus/Footer";
 
-const foundingInstitutions = [
-  {
-    title: "[FIRST INSTITUTION]",
-    text: "Workforce training and community development in Rocky Mount since 1968. Brings the training infrastructure that turns hiring commitments into actual careers.",
-  },
-  {
-    title: "[SECOND INSTITUTION]",
-    text: "A regional congregation of roughly 3,500 members drawing from ten North Carolina counties, with community meeting space, small business support, and a five-generation membership.",
-  },
-  {
-    title: "[THIRD INSTITUTION]",
-    text: "[One line on what the Chamber brings — local employers, small business membership, and the business case for investment that works for the whole city.]",
-  },
-  {
-    title: "[FOURTH INSTITUTION]",
-    text: "[A resident-membership organization — neighborhood association coalition, NAACP branch, or similar. Aim for a founding roster where no single constituency is more than half of it.]",
-  },
-];
 
 const investmentItems = [
   {
@@ -117,7 +99,7 @@ export default function TechnologyCampusPage() {
          
 
           <h1 className="mt-7 max-w-5xl font-serif text-3xl leading-[0.98] text-[#FCFAF7] sm:text-4xl lg:text-[4.8rem]">
-            We want Rocky Mount to grow. We're organizing to make sure it grows
+            We want Rocky Mount to grow. We&apos;re organizing to make sure it grows
             right.
           </h1>
 
@@ -146,42 +128,7 @@ export default function TechnologyCampusPage() {
         </div>
       </EditorialSection>
 
-      <EditorialSection>
-        <Eyebrow>Founding institutions</Eyebrow>
-
-        <div className="grid gap-0 md:grid-cols-2">
-          {foundingInstitutions.map((institution, index) => (
-            <div
-              key={institution.title}
-              className={`border-t py-8 ${
-                index % 2 === 1 ? "md:border-l md:pl-10" : "md:pr-10"
-              }`}
-              style={{ borderColor: COLORS.border }}
-            >
-              <h3 className="font-serif text-2xl text-[#1B3A2D]">
-                {institution.title}
-              </h3>
-
-              <Body className="mt-4">
-                {institution.text}
-              </Body>
-            </div>
-          ))}
-        </div>
-
-        <div
-          className="mt-8 border-t pt-8"
-          style={{ borderColor: COLORS.border }}
-        >
-          <Body className="max-w-5xl">
-            Nash Community College and Edgecombe Community College participate
-            as workforce and education partners under separate training
-            agreements. As public institutions they are not members of the
-            coalition and take no position on any specific development proposal. <br/>
-            Each founding institution has signed the coalition charter. Any organization may apply to join. 
-          </Body>
-        </div>
-      </EditorialSection>
+      
 
       {/* =====================================================
           PAGE 2 — WHY INVESTMENT
@@ -226,7 +173,7 @@ export default function TechnologyCampusPage() {
         <div className="max-w-4xl">
           
 
-          <Title>Where we're applying them now</Title>
+          <Title>Where We&apos;re applying them now</Title>
 
           <Body className="mt-8 max-w-3xl">
             The coalition takes up major investment as it comes to Rocky Mount.

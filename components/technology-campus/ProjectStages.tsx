@@ -25,7 +25,7 @@ export default function ProjectStages() {
   return (
     <>
       <section className="bg-[#FCFAF7] px-6 py-10 sm:px-8 lg:px-12 lg:py-20">
-        <div className="mx-auto max-w-[1200px]">
+        <div className="mx-auto max-w-300">
          
 
           <Title>Holding them to it</Title>
@@ -39,7 +39,7 @@ export default function ProjectStages() {
       </section>
 
       <section className="bg-[#1B3A2D] px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
-        <div className="mx-auto max-w-[1200px]">
+        <div className="mx-auto max-w-300">
           <h2 className="max-w-4xl font-serif text-4xl leading-tight text-[#FCFAF7] sm:text-5xl lg:text-6xl">
             We reserve the right to say no.
           </h2>
@@ -53,7 +53,7 @@ export default function ProjectStages() {
       </section>
 
       <section className="bg-[#FCFAF7] px-6 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[1200px]">
+        <div className="mx-auto max-w-300">
           
 
           <Title>How this gets decided</Title>
@@ -86,7 +86,7 @@ export default function ProjectStages() {
       </section>
 
       <section className="bg-[#1B3A2D] px-6 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[1200px]">
+        <div className="mx-auto max-w-300">
           
 
           <h2 className="font-serif text-4xl leading-tight text-[#FCFAF7] sm:text-5xl">

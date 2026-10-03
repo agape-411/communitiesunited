@@ -47,7 +47,7 @@ const projectStandards = [
 export function CoalitionStandards() {
   return (
     <section className="px-6 py-18 sm:px-8 lg:px-12 lg:py-25">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-300">
         <div className="max-w-4xl">
           
 
@@ -79,7 +79,7 @@ export function CoalitionStandards() {
 export function ProjectStandards() {
   return (
     <section className="px-6 py-15 sm:px-8 lg:px-12 lg:py-20">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-300">
         
 
         <Title>What we require before we support it</Title>
