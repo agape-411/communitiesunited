@@ -1,0 +1,293 @@
+﻿@import "tailwindcss";
+
+:root {
+  --campaign-forest: #1B3A2D;
+  --campaign-gold: #C8963E;
+  --campaign-deep-gold: #8A5E1A;
+  --campaign-parchment: #F5F0E8;
+  --campaign-ink: #292D29;
+  --campaign-white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--campaign-parchment);
+  color: var(--campaign-ink);
+  font-family: var(--font-archivo), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.campaign-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--campaign-parchment);
+}
+
+.campaign-content {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(36px, 5.5vw, 68px) clamp(20px, 4vw, 32px) 0;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.campaign-logo-link {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.campaign-logo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.campaign-tagline {
+  margin: clamp(22px, 3vw, 32px) 0 clamp(18px, 2.5vw, 26px);
+  color: var(--campaign-deep-gold);
+  font-size: clamp(0.78rem, 1.2vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.campaign-content h1 {
+  max-width: 800px;
+  margin: 0 auto clamp(20px, 2.5vw, 28px);
+  color: var(--campaign-forest);
+  font-family: var(--font-archivo), Arial, Helvetica, sans-serif;
+  font-size: clamp(2.1rem, 5vw, 4.25rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.campaign-description {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.8;
+}
+
+.campaign-signup {
+  width: 100%;
+  max-width: 640px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  text-align: left;
+}
+
+.campaign-signup-copy {
+  margin: 0 0 clamp(20px, 2.5vw, 26px);
+  text-align: center;
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+  line-height: 1.75;
+}
+
+.signup-form {
+  display: grid;
+  width: 100%;
+}
+
+.signup-trigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--campaign-forest);
+  color: var(--campaign-white);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup-trigger:hover {
+  background: var(--campaign-deep-gold);
+}
+
+.campaign-footer {
+  width: 100%;
+  margin-top: 34px;
+  flex-shrink: 0;
+  padding: clamp(22px, 3vw, 30px) clamp(20px, 4vw, 32px);
+  background: var(--campaign-forest);
+  color: var(--campaign-white);
+  text-align: center;
+}
+
+.campaign-footer p {
+  max-width: 960px;
+  margin: 0 auto;
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--campaign-deep-gold);
+  outline-offset: 3px;
+}
+
+/* Compact phones */
+@media (max-width: 380px) {
+  .campaign-content {
+    padding: 30px 18px 0;
+  }
+
+  .campaign-content h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.3rem);
+  }
+
+  .campaign-tagline {
+    font-size: 0.75rem;
+  }
+
+  .campaign-description {
+    font-size: 0.98rem;
+  }
+
+  .campaign-footer {
+    padding: 20px 18px;
+  }
+}
+
+/* Phones and narrow viewports */
+@media (min-width: 381px) and (max-width: 600px) {
+  .campaign-content {
+    padding: 36px 20px 0;
+  }
+
+  .campaign-content h1 {
+    font-size: clamp(2.1rem, 8vw, 2.8rem);
+  }
+
+  .campaign-signup {
+    margin-top: 32px;
+  }
+
+  .campaign-footer {
+    margin-top: 32px;
+  }
+}
+
+/* Tablets and smaller laptops */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .campaign-content {
+    max-width: 900px;
+    padding: clamp(34px, 4.5vh, 52px) clamp(32px, 6vw, 64px) 0;
+  }
+
+  .campaign-logo-link {
+    max-width: min(440px, 72%);
+  }
+
+  .campaign-tagline {
+    margin-top: 22px;
+    margin-bottom: 20px;
+  }
+
+  .campaign-content h1 {
+    max-width: 720px;
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    margin-bottom: 20px;
+  }
+
+  .campaign-description {
+    max-width: 700px;
+    font-size: clamp(1.02rem, 1.7vw, 1.15rem);
+  }
+
+  .campaign-signup {
+    max-width: 600px;
+    margin-top: 32px;
+  }
+
+  .campaign-signup-copy {
+    margin-bottom: 20px;
+  }
+
+  .campaign-footer {
+    margin-top: 34px;
+  }
+}
+
+/* Short landscape and compact-height screens */
+@media (max-height: 760px) and (min-width: 601px) {
+  .campaign-content {
+    padding-top: 28px;
+  }
+
+  .campaign-logo-link {
+    max-width: 340px;
+  }
+
+  .campaign-tagline {
+    margin-top: 16px;
+    margin-bottom: 14px;
+  }
+
+  .campaign-content h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    margin-bottom: 16px;
+  }
+
+  .campaign-description {
+    line-height: 1.65;
+  }
+
+  .campaign-signup {
+    margin-top: 24px;
+  }
+
+  .campaign-signup-copy {
+    margin-bottom: 16px;
+  }
+
+  .campaign-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+}
+
+/* Large desktop displays */
+@media (min-width: 1400px) {
+  .campaign-content {
+    max-width: 1040px;
+  }
+
+  .campaign-logo-link {
+    max-width: 520px;
+  }
+}
