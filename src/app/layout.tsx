@@ -1,7 +1,7 @@
-﻿import "./globals.css";
+﻿
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import "./globals.css";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -13,7 +13,7 @@ const archivo = Archivo({
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-ibm-plex-mono",
-  weight: ["600"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -28,18 +28,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html lang="en">
-      <body className={`${archivo.variable} ${ibmPlexMono.variable}`}>
+      <body
+        className={`${archivo.variable} ${ibmPlexMono.variable} min-h-screen bg-parchment font-body text-ink antialiased`}
+      >
         {children}
-
-        <Script
-          src="https://tally.so/widgets/embed.js"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );

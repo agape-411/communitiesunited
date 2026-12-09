@@ -2,327 +2,122 @@
 @import "tailwindcss";
 
 :root {
-  --campaign-forest: #1B3A2D;
-  --campaign-gold: #C8963E;
-  --campaign-deep-gold: #8A5E1A;
-  --campaign-parchment: #F5F0E8;
-  --campaign-ink: #292D29;
-  --campaign-white: #FFFFFF;
+  --forest: #1B3A2D;
+  --forest-deep: #0F241B;
+  --forest-line: #3A5A4B;
+
+  --gold: #C8963E;
+  --gold-deep: #8A5E1A;
+
+  --parchment: #F5F0E8;
+  --sand: #EAE2D3;
+  --white: #FFFFFF;
+
+  --rule: #D9CFBD;
+  --rule-soft: #E2D9C8;
+
+  --ink: #1B3A2D;
+  --ink-2: #2C3B33;
+  --ink-3: #3F4D45;
+
+  --on-forest-2: #E4DCCB;
+  --on-forest-3: #CFC6B4;
+
+  --field-line: #7A7262;
 }
 
-*,
-*::before,
-*::after {
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-line: var(--forest-line);
+
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+
+  --color-parchment: var(--parchment);
+  --color-sand: var(--sand);
+  --color-white: var(--white);
+
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+
+  --color-on-forest-2: var(--on-forest-2);
+  --color-on-forest-3: var(--on-forest-3);
+
+  --color-field-line: var(--field-line);
+
+  --font-display: var(--font-archivo);
+  --font-body: var(--font-archivo);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
   box-sizing: border-box;
 }
 
 html {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-  background: var(--campaign-parchment);
-  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
   margin: 0;
-  padding: 0;
-  width: 100%;
   min-height: 100vh;
-  min-height: 100svh;
-  background: var(--campaign-parchment);
-  color: var(--campaign-ink);
-  font-family: var(--font-archivo), Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 
-.campaign-page {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  background: var(--campaign-parchment);
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
-.campaign-content {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(20px, 2.5vw, 28px);
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 36px) 32px;
-  text-align: center;
+img,
+svg {
+  max-width: 100%;
 }
 
-.campaign-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(12px, 1.5vw, 18px);
-  width: 100%;
-}
-
-.campaign-logo-link {
-  display: block;
-  width: min(100%, 480px);
-  margin: 0 auto;
-}
-
-.campaign-logo {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.campaign-tagline {
-  margin: 0;
-  color: var(--campaign-deep-gold);
-  font-size: clamp(0.75rem, 1vw, 0.95rem);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.5;
-}
-
-.campaign-content h1 {
-  width: 100%;
-  max-width: 800px;
-  margin: 0;
-  color: var(--campaign-forest);
-  font-family: var(--font-archivo), Arial, Helvetica, sans-serif;
-  font-size: clamp(2rem, 4.5vw, 4rem);
-  font-weight: 900;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-
-.campaign-description {
-  width: 100%;
-  max-width: 760px;
-  margin: 0;
-  font-size: clamp(0.96rem, 1.25vw, 1.12rem);
-  line-height: 1.7;
-  text-wrap: pretty;
-}
-
-.campaign-signup {
-  width: 100%;
-  max-width: 600px;
-  margin: 0;
-  text-align: center;
-}
-
-.campaign-signup-copy {
-  margin: 0 0 16px;
-  font-size: clamp(0.94rem, 1.2vw, 1.06rem);
-  line-height: 1.7;
-  text-wrap: pretty;
-}
-
-.signup-form {
-  display: grid;
-  width: 100%;
-}
-
-.signup-trigger {
-  display: block;
-  width: 100%;
-  min-height: 54px;
-  padding: 13px 20px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--campaign-forest);
-  color: var(--campaign-white);
-  font-size: 1rem;
-  font-weight: 700;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 160ms ease;
-}
-
-.signup-trigger:hover {
-  background: var(--campaign-deep-gold);
-}
-
-.campaign-footer {
-  flex: 0 0 auto;
-  width: 100%;
-  margin-top: auto;
-  padding: 20px 24px;
-  background: var(--campaign-forest);
-  color: var(--campaign-white);
-  text-align: center;
-}
-
-.campaign-footer p {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-
-a:focus-visible,
 button:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--campaign-deep-gold);
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
-/* Phones */
-@media (max-width: 600px) {
-  .campaign-content {
-    flex: 0 0 auto;
-    gap: 22px;
-    padding: 24px 20px 28px;
-  }
-
-  .campaign-intro {
-    gap: 12px;
-  }
-
-  .campaign-logo-link {
-    max-width: 360px;
-  }
-
-  .campaign-tagline {
-    font-size: 0.78rem;
-    letter-spacing: 0.035em;
-  }
-
-  .campaign-content h1 {
-    max-width: 480px;
-    font-size: clamp(2rem, 8vw, 2.7rem);
-    line-height: 1.12;
-  }
-
-  .campaign-description {
-    font-size: 0.98rem;
-    line-height: 1.65;
-  }
-
-  .campaign-signup-copy {
-    font-size: 0.96rem;
-    line-height: 1.65;
-  }
-
-  .campaign-footer {
-    padding: 18px 16px;
-  }
+::selection {
+  background: var(--gold);
+  color: var(--forest-deep);
 }
 
-/* Compact phones */
-@media (max-width: 380px) {
-  .campaign-content {
-    padding-right: 16px;
-    padding-left: 16px;
-    gap: 20px;
-  }
-
-  .campaign-content h1 {
-    font-size: clamp(1.85rem, 8vw, 2.15rem);
-  }
-
-  .campaign-description {
-    font-size: 0.94rem;
-  }
-
-  .campaign-signup-copy {
-    font-size: 0.92rem;
-  }
-
-  .campaign-footer {
-    padding: 16px 12px;
-  }
-}
-
-/* Tablets and Surface devices */
-@media (min-width: 601px) and (max-width: 1100px) {
-  .campaign-content {
-    max-width: 900px;
-    gap: 24px;
-    padding: 32px clamp(28px, 5vw, 56px) 36px;
-  }
-
-  .campaign-logo-link {
-    max-width: 420px;
-  }
-
-  .campaign-content h1 {
-    max-width: 760px;
-    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
-  }
-
-  .campaign-description {
-    max-width: 720px;
-    font-size: 1.08rem;
-  }
-
-  .campaign-signup {
-    max-width: 560px;
-  }
-}
-
-/* Large desktop */
-@media (min-width: 1101px) {
-  .campaign-content {
-    gap: 26px;
-  }
-}
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-@media (max-width: 600px) {
-  .campaign-content {
-    padding-top: 24px;
-    padding-bottom: 24px;
-    gap: 20px;
-  }
 
-  .campaign-footer {
-    padding: 18px 16px;
-  }
-}
 
-@media (min-width: 601px) and (max-width: 1100px) {
-  .campaign-content {
-    padding-top: 36px;
-    padding-bottom: 36px;
-    gap: 26px;
-  }
 
-  .campaign-content h1 {
-    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
-  }
-
-  .campaign-description {
-    font-size: 1.05rem;
-  }
-
-  .campaign-footer p {
-    font-size: 0.875rem;
-  }
-}
