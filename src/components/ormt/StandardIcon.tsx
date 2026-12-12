@@ -72,6 +72,13 @@ export default function StandardIcon({
           <path d="M15 27 L33 27" />
         </g>
       )}
+
+      {index === 5 && (
+        <g {...common}>
+          <path d="M28 5 C23 14 12 25 12 34 C12 43 19 50 28 50 C37 50 44 43 44 34 C44 25 33 14 28 5 Z" />
+          <path d="M20 35 C20 40 23 43 28 44" />
+        </g>
+      )}
     </svg>
   );
 }

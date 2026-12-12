@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Menu, X, ArrowRight } from "lucide-react";
 
 const links = [
-  {href: "/", label: "Home"},
+  {href: "/previous-cufd", label: "Home"},
   { href: "#tax", label: "Tax Revenue" },
   { href: "#jobs", label: "Jobs" },
   { href: "#energy", label: "Clean Energy" },
@@ -53,7 +53,7 @@ export default function FactsHeader() {
           {/* Brand */}
 
           <Link
-            href="/"
+            href="/previous-cufd"
             className="flex items-center gap-3 shrink-0"
           >
             <Image
@@ -253,7 +253,7 @@ export default function FactsHeader() {
               </Link>
 
               <Link
-                href="/"
+                href="/previous-cufd"
                 onClick={() => setOpen(false)}
                 className="
                   text-white/70

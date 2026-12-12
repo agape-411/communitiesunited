@@ -1,79 +1,195 @@
-
-import { standards } from "../data";
+import { standards, lastUpdatedDate } from "../data";
 import StatusChip from "../StatusChip";
 import StandardIcon from "../StandardIcon";
-
-const statusGuide = [
-  { status: "Met" as const, description: "Verified as met in a written agreement. Nothing else earns a check." },
-  { status: "Pending" as const, description: "Not yet in a signed agreement. Every standard starts here." },
-  { status: "Not Met" as const, description: "The signed agreement leaves it out or falls short. We say so in public." },
-];
 
 export default function ScorecardPage() {
   return (
     <>
       {/* Scorecard introduction */}
-      <section className="pb-12 pt-[72px]">
-        <div className="mx-auto flex w-full max-w-[1180px] flex-wrap items-end justify-between gap-10 px-6 sm:px-8">
+      <section className="py-[72px] pb-12">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-end justify-between gap-10 px-6 sm:px-8">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
-            <p className="font-mono text-[14px] font-semibold uppercase tracking-[0.14em] text-gold-deep">The Scorecard</p>
-            <h1 id="scorecard-heading" className="max-w-[850px] font-display text-[clamp(38px,4.5vw,60px)] font-black leading-[0.98] tracking-[-0.005em] text-forest [font-stretch:112%]">
-  Five standards. Scored in writing.
-</h1>
-            <p className="max-w-[38em] text-[20px] leading-[1.55] text-ink-2">
-              These are the five standards we use to judge any major development in Rocky Mount. We publish each one’s status and update it as commitments are made in writing.
+            <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
+              The Terms
+            </p>
+
+            <h1 className="max-w-[850px] font-display text-[clamp(42px,5.4vw,76px)] font-black leading-[1.04] tracking-tight text-forest">
+              Six standards. Scored in writing.
+            </h1>
+
+            <p className="max-w-[44em] text-[18px] leading-relaxed text-ink-2 sm:text-[19px]">
+              These are the six standards we use to judge any major
+              development in Rocky Mount. We publish each one’s status and
+              update it as commitments are made in writing.
             </p>
           </div>
 
-          <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-1.5 rounded-md bg-forest px-6 py-6 text-parchment sm:px-7">
-            <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-gold">Current score</span>
-            <span className="font-mono text-[44px] font-semibold leading-[1.1] tabular-nums">0 of 5 met</span>
-            <span className="text-[15px] text-on-forest-2">5 pending · Last updated [DATE]</span>
-          </div>
+          <aside className="flex min-w-0 flex-[1_1_260px] flex-col gap-1.5 rounded-md bg-forest px-7 py-6 text-parchment">
+            <p className="font-mono text-[13px] font-semibold uppercase tracking-wider text-gold">
+              Current score
+            </p>
+
+            <p className="font-mono text-[clamp(36px,4vw,44px)] font-semibold leading-tight tabular-nums">
+              6 of 6 yes
+            </p>
+
+            <p className="text-[15px] leading-relaxed text-on-forest-2">
+              Agreed to by KDC in writing and in principle · Last updated{" "}
+              {lastUpdatedDate}
+            </p>
+          </aside>
         </div>
       </section>
 
-      {/* Status key */}
+      {/* How to read the scorecard */}
       <section className="pb-12">
-        <div className="mx-auto w-full max-w-[1180px] px-6 sm:px-8">
-          <div className="flex flex-col gap-5 rounded-md border border-rule bg-white px-6 py-7 sm:px-8">
-            <h2 className="font-mono text-[14px] font-semibold uppercase tracking-[0.12em] text-gold-deep">How to read the scorecard</h2>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-6">
-              {statusGuide.map((item) => (
-                <div key={item.status} className="flex flex-col items-start gap-2.5">
-                  <StatusChip status={item.status} />
-                  <p className="text-[16px] leading-[1.5] text-ink-2">{item.description}</p>
-                </div>
-              ))}
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-8">
+          <div className="flex flex-col gap-5 rounded-md border border-rule bg-white p-7 sm:p-8">
+            <h2 className="font-mono text-[13px] font-bold uppercase tracking-wider text-forest">
+              How to read the scorecard
+            </h2>
+
+            <div className="grid grid-cols-1 gap-7 min-[650px]:grid-cols-3">
+              <div className="flex flex-col items-start gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#E3F0E8] px-3 py-1 font-mono text-[12px] font-bold text-[#205B39]">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 7.2L5.3 10.3L12 3.5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  YES
+                </span>
+
+                <p className="text-[16px] leading-relaxed text-ink-2">
+                  KDC, the developer, has agreed to it in writing and in
+                  principle. It will be reflected in the formal applications
+                  and final agreements.
+                </p>
+              </div>
+
+              <div className="flex flex-col items-start gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#F5EEDC] px-3 py-1 font-mono text-[12px] font-bold text-[#805A19]">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M7 2V12"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  PENDING
+                </span>
+
+                <p className="text-[16px] leading-relaxed text-ink-2">
+                  The developer hasn’t agreed to it yet.
+                </p>
+              </div>
+
+              <div className="flex flex-col items-start gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#F7E5E2] px-3 py-1 font-mono text-[12px] font-bold text-[#8C3028]">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 3L11 11M11 3L3 11"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  NO
+                </span>
+
+                <p className="text-[16px] leading-relaxed text-ink-2">
+                  The developer refused it, or the applications or final
+                  agreements leave it out.
+                </p>
+              </div>
             </div>
+
+            <p className="border-t border-rule pt-6 text-[16px] leading-relaxed text-ink-2 sm:text-[17px]">
+              <strong className="text-forest">
+                A yes can still change.
+              </strong>{" "}
+              We’ll check each commitment against the formal applications,
+              then against the final zoning conditions, lease and development
+              agreement that make it binding. If one is missing or weakened,
+              we’ll change its score and say so in public.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Standard cards */}
-      <section className="pb-24" aria-label="The five standards">
-        <div className="mx-auto w-full max-w-[1180px] px-6 sm:px-8">
+      {/* The six standards */}
+      <section aria-label="The six standards" className="pb-24">
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-8">
           <ol className="m-0 flex list-none flex-col gap-5 p-0">
             {standards.map((standard, index) => (
-              <li key={standard.number} className="flex flex-wrap gap-x-10 gap-y-8 rounded-md border border-rule bg-white p-6 sm:p-8">
+              <li
+                key={standard.number}
+                className="flex flex-wrap gap-x-10 gap-y-8 rounded-md border border-rule bg-white p-6 sm:p-8"
+              >
+                {/* Number and standard identity */}
                 <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-4">
                   <div className="flex items-center gap-4">
-                    <span className="font-mono text-[40px] font-semibold leading-none text-gold-deep">{standard.number}</span>
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-forest text-parchment">
-                      <StandardIcon index={index} className="h-[34px] w-[34px]" />
+                    <span className="font-mono text-[40px] font-semibold leading-none text-gold-deep">
+                      {standard.number}
+                    </span>
+
+                    <span className="flex h-12 w-12 items-center justify-center text-forest">
+                      <StandardIcon
+                        index={index}
+                        className="h-10 w-10"
+                      />
                     </span>
                   </div>
-                  <h2 className="font-display text-[26px] font-black leading-[1.05] text-forest [font-stretch:112%]">{standard.label}</h2>
+
+                  <h2 className="font-display text-[26px] font-black leading-[1.05] text-forest">
+                    {standard.label}
+                  </h2>
                 </div>
 
-                <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-[18px]">
-                  <p className="text-[19px] leading-[1.55] text-ink">{standard.ask}</p>
+                {/* Requirement and evidence */}
+                <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-5">
+                  <p className="text-[18px] leading-[1.55] text-ink-2 sm:text-[19px]">
+                    {standard.ask}
+                  </p>
+
                   <div className="flex flex-col gap-3">
-                    <h3 className="text-[15px] font-extrabold tracking-[0.04em] text-forest">What would show it’s met</h3>
+                    <h3 className="font-mono text-[13px] font-bold uppercase tracking-wider text-forest">
+                      What it requires
+                    </h3>
+
                     <ul className="m-0 flex list-none flex-col gap-2 p-0">
                       {standard.evidence.map((item) => (
-                        <li key={item} className="flex items-baseline gap-3 text-[16px] leading-[1.5] text-ink-2">
-                          <span className="h-2 w-2 shrink-0 translate-y-[-1px] rounded-[1px] bg-gold" />
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 text-[15px] leading-relaxed text-ink-2 sm:text-[16px]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[8px] h-2 w-2 shrink-0 rounded-[1px] bg-gold"
+                          />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -81,9 +197,20 @@ export default function ScorecardPage() {
                   </div>
                 </div>
 
-                <div className="flex min-w-0 flex-[1_1_180px] flex-col items-start gap-3">
+                {/* Status and verification */}
+                <div className="flex min-w-0 flex-[1_1_180px] flex-col items-start gap-3 border-t border-rule pt-5 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
                   <StatusChip status={standard.status} />
-                  <span className="font-mono text-[13px] text-ink-3">Last updated [DATE]</span>
+
+                  <p className="font-mono text-[13px] leading-relaxed text-ink-3">
+                    Last updated {lastUpdatedDate}
+                  </p>
+
+                  <a
+                    href="#s9"
+                    className="text-[15px] font-bold text-forest underline underline-offset-4 hover:text-gold-deep"
+                  >
+                    How we’ll verify it
+                  </a>
                 </div>
               </li>
             ))}
@@ -91,16 +218,23 @@ export default function ScorecardPage() {
         </div>
       </section>
 
-      {/* Scorecard CTA */}
-      <section className="bg-forest py-16">
-        <div className="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-7 px-6 sm:px-8">
-          <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-2.5">
-            <h2 className="font-display text-[clamp(28px,3.2vw,40px)] font-black leading-[1.05] text-parchment [font-stretch:110%]">
+      {/* Score change notification CTA */}
+      <section className="bg-forest py-16 text-parchment">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-8 px-6 sm:px-8">
+          <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-3">
+            <h2 className="font-display text-[clamp(28px,3.2vw,40px)] font-black leading-tight">
               Get an alert when a score changes.
             </h2>
-            <p className="text-[18px] leading-[1.5] text-on-forest-2">We update this page the day a commitment is signed, or broken.</p>
+
+            <p className="max-w-[42em] text-[17px] leading-relaxed text-on-forest-2 sm:text-[18px]">
+              We update this page the day a commitment is signed, or broken.
+            </p>
           </div>
-          <a href="#signup" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-sm bg-gold px-7 text-[17px] font-extrabold text-forest no-underline transition-colors hover:bg-[#D7A653] sm:w-auto">
+
+          <a
+            href="#signup"
+            className="inline-flex min-h-[50px] items-center justify-center rounded-sm bg-gold px-7 font-bold text-forest no-underline transition-colors hover:bg-parchment"
+          >
             Sign Up
           </a>
         </div>

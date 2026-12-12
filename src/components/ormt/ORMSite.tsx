@@ -13,11 +13,12 @@ import GetInvolvedPage from "./pages/GetInvolvedPage";
 import AboutPage from "./pages/AboutPage";
 import SourcesPage from "./pages/SourcesPage";
 import PrivacyPage from "./pages/PrivacyPage";
+import AskQuestion from "./AskQuestion";
 
 type Page =
   | "home"
   | "scorecard"
-  | "project"
+  | "campus"
   | "get-involved"
   | "about"
   | "sources"
@@ -25,8 +26,8 @@ type Page =
 
 const pageTitles: Record<Page, string> = {
   home: "On Rocky Mount’s Terms",
-  scorecard: "The Scorecard · On Rocky Mount’s Terms",
-  project: "The Project · On Rocky Mount’s Terms",
+  scorecard: "The Terms · On Rocky Mount’s Terms",
+  campus: "The Campus · On Rocky Mount’s Terms",
   "get-involved": "Get Involved · On Rocky Mount’s Terms",
   about: "About · On Rocky Mount’s Terms",
   sources: "Sources · On Rocky Mount’s Terms",
@@ -44,7 +45,7 @@ const anchorPages: Record<string, Page> = {
 const validPages: Page[] = [
   "home",
   "scorecard",
-  "project",
+  "campus",
   "get-involved",
   "about",
   "sources",
@@ -52,6 +53,11 @@ const validPages: Page[] = [
 ];
 
 function resolvePage(hash: string): Page {
+  // Keep old #project links working by redirecting them to Campus.
+  if (hash === "project") {
+    return "campus";
+  }
+
   if (validPages.includes(hash as Page)) {
     return hash as Page;
   }
@@ -123,7 +129,7 @@ export default function ORMSite() {
 
         {currentPage === "scorecard" && <ScorecardPage />}
 
-        {currentPage === "project" && <ProjectPage />}
+        {currentPage === "campus" && <ProjectPage />}
 
         {currentPage === "get-involved" && <GetInvolvedPage />}
 
@@ -135,6 +141,7 @@ export default function ORMSite() {
       </main>
 
       <Footer />
+      <AskQuestion />
     </div>
   );
 }

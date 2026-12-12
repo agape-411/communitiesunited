@@ -1,4 +1,3 @@
-
 import type { StandardStatus } from "./data";
 
 interface StatusChipProps {
@@ -10,72 +9,31 @@ export default function StatusChip({
   status,
   dark = false,
 }: StatusChipProps) {
+  const label =
+    status === "Met"
+      ? "YES"
+      : status === "Not Met"
+        ? "NOT MET"
+        : "PENDING";
+
   const styles = {
+    Met: dark
+      ? "border-gold bg-gold text-forest"
+      : "border-forest bg-forest text-white",
+    "Not Met": dark
+      ? "border-red-300 bg-red-300 text-red-950"
+      : "border-red-700 bg-red-700 text-white",
     Pending: dark
-      ? "border border-parchment text-parchment"
-      : "border-[1.5px] border-forest bg-white text-forest",
-    Met: "bg-forest text-parchment",
-    "Not Met": "bg-sand text-forest",
+      ? "border-forest-line text-on-forest-2"
+      : "border-rule text-ink-3",
   };
 
   return (
     <span
-      className={`inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 font-mono text-[12px] font-semibold tracking-[0.06em] ${styles[status]}`}
-      aria-label={`Status: ${status}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] ${styles[status]}`}
+      aria-label={`Status: ${label}`}
     >
-      {status === "Pending" && (
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          aria-hidden="true"
-        >
-          <circle
-            cx="6"
-            cy="6"
-            r="4.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          />
-        </svg>
-      )}
-
-      {status === "Met" && (
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
-          aria-hidden="true"
-        >
-          <path
-            d="M2 7.5 L5.5 11 L12 3"
-            fill="none"
-            stroke="#C8963E"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )}
-
-      {status === "Not Met" && (
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
-          aria-hidden="true"
-        >
-          <path
-            d="M2.5 7 H11.5"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
-
-      {status.toUpperCase()}
+      {label}
     </span>
   );
 }
