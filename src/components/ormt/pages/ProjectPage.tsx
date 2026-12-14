@@ -1,4 +1,3 @@
-
 const filedDate = "December 15, 2026";
 
 const comparisonRows = [
@@ -232,7 +231,7 @@ const citySteps = [
   {
     number: "STEP 1",
     title: "Application filed",
-    description: `Filed by the City, as landowner, ${filedDate}. It’s a public record anyone can read.`,
+    description: `Filed by KDC, with the City’s written authorization as landowner, ${filedDate}. It’s a public record anyone can read.`,
     canSpeak: false,
   },
   {
@@ -272,9 +271,9 @@ const questions = [
       "No. The City Council approved a non-binding option in September 2026 that lets the developer lease the land if the project wins its approvals. The rezoning still needs public hearings and a Council vote, and the power plant needs state air permits.",
   },
   {
-    question: "Why is the City filing the application?",
+    question: "Why does the City have to authorize the application?",
     answer:
-      "Because it owns the land. Under state law, the owner has to ask for a conditional zoning district. That means the City is the landowner, the applicant and the decision-maker, so it matters that the terms are public and that residents are heard at both hearings before Council votes.",
+      "Because it owns the land. Under state law, a conditional zoning district has to be requested by the property’s owner, so KDC applies with the City’s written authorization as landowner. The City is both the landowner and the decision-maker, so it matters that the terms are public and that residents are heard at both hearings before Council votes.",
   },
   {
     question: "Will this raise my electric bill?",
@@ -309,7 +308,7 @@ const questions = [
   {
     question: "Who is behind this campaign?",
     answer:
-      "On Rocky Mount’s Terms is a public education and advocacy campaign run by Garvey Labs and funded by Carolinas Gateway Partnership, which works to create jobs, investment and economic opportunity in Edgecombe County, Rocky Mount and Tarboro. The developer does not fund the campaign. Our About page has the details.",
+      "On Rocky Mount’s Terms is a public education and advocacy campaign run by Garvey Labs. Carolinas Gateway Partnership, which works to create jobs, investment and economic opportunity in Edgecombe County, Rocky Mount and Tarboro, initiated it and funds it. The developer does not fund the campaign. Our About page has the details.",
   },
   {
     question: "Who makes the final decision?",
@@ -665,9 +664,10 @@ export default function ProjectPage() {
                 its own natural gas plant on the site.
               </p>
               <p className="text-[16px] leading-relaxed text-ink-2 sm:text-[18px]">
-                The City, which owns the land, has filed an application to
-                rezone it. KDC, the developer, would lease it. Nothing has
-                been approved. This page covers what is proposed, how it
+                KDC, the developer, has applied to rezone the land, with
+                the City’s written authorization as landowner. KDC would
+                lease the land, and the City would keep ownership. Nothing
+                has been approved. This page covers what is proposed, how it
                 differs from other data center projects, what would protect
                 residents, and what Rocky Mount could gain.
               </p>
@@ -676,7 +676,8 @@ export default function ProjectPage() {
                   This is not the City’s website or the developer’s.
                 </strong>{" "}
                 It’s a page of On Rocky Mount’s Terms, a campaign run by
-                Garvey Labs and funded by Carolinas Gateway Partnership.{" "}
+                Garvey Labs and initiated and funded by Carolinas Gateway
+                Partnership.{" "}
                 <a
                   href="#about"
                   className="font-bold underline underline-offset-4"
@@ -696,8 +697,9 @@ export default function ProjectPage() {
                 </span>
               </div>
               <p className="text-[16px] leading-relaxed text-parchment sm:text-[17px]">
-                The City filed the rezoning application {filedDate}. City
-                staff review comes next, then two public hearings.
+                KDC filed the rezoning application, with the City’s
+                authorization as landowner, on {filedDate}. City staff
+                review comes next, then two public hearings.
               </p>
               <p className="text-[15px] leading-relaxed text-on-forest-2">
                 Score today: 6 of 6 yes. KDC has agreed to every standard in
@@ -705,7 +707,7 @@ export default function ProjectPage() {
                 formal applications and final agreements.
               </p>
               <a
-                href="#scorecard"
+                href="#terms"
                 className="font-bold text-parchment underline underline-offset-4"
               >
                 See the six terms
@@ -1017,14 +1019,15 @@ export default function ProjectPage() {
             >
               (source)
             </a>
-            . Here the applicant is the City. To hold KDC to its
-            commitments, they also belong in the lease and development
-            agreement that KDC signs.
+            . Here KDC is the applicant, with the City’s written
+            authorization as landowner, so KDC’s written agreement to
+            the conditions binds it. The commitments also belong in the
+            lease and development agreement that KDC signs.
           </p>
         </div>
       </section>
 
-      {/* Benefits */}
+            {/* Benefits */}
       <section
         id="benefits"
         className="scroll-mt-28 py-14 sm:py-16 lg:py-[72px]"
@@ -1315,7 +1318,7 @@ export default function ProjectPage() {
         </div>
       </section>
 
-      {/* Questions */}
+            {/* Questions */}
       <section
         id="questions"
         className="scroll-mt-28 py-14 sm:py-16 lg:py-[72px]"

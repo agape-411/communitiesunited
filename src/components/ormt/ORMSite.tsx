@@ -7,7 +7,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 
 import HomePage from "./pages/Homepage";
-import ScorecardPage from "./pages/ScorecardPage";
+import TermsPage from "./pages/TermsPage";
 import ProjectPage from "./pages/ProjectPage";
 import GetInvolvedPage from "./pages/GetInvolvedPage";
 import AboutPage from "./pages/AboutPage";
@@ -17,7 +17,7 @@ import AskQuestion from "./AskQuestion";
 
 type Page =
   | "home"
-  | "scorecard"
+  | "terms"
   | "campus"
   | "get-involved"
   | "about"
@@ -26,7 +26,7 @@ type Page =
 
 const pageTitles: Record<Page, string> = {
   home: "On Rocky Mount’s Terms",
-  scorecard: "The Terms · On Rocky Mount’s Terms",
+  terms: "The Terms · On Rocky Mount’s Terms",
   campus: "The Campus · On Rocky Mount’s Terms",
   "get-involved": "Get Involved · On Rocky Mount’s Terms",
   about: "About · On Rocky Mount’s Terms",
@@ -44,7 +44,7 @@ const anchorPages: Record<string, Page> = {
 
 const validPages: Page[] = [
   "home",
-  "scorecard",
+  "terms",
   "campus",
   "get-involved",
   "about",
@@ -127,7 +127,7 @@ export default function ORMSite() {
       <main id="main" className="min-w-0 flex-1">
         {currentPage === "home" && <HomePage />}
 
-        {currentPage === "scorecard" && <ScorecardPage />}
+        {currentPage === "terms" && <TermsPage />}
 
         {currentPage === "campus" && <ProjectPage />}
 

@@ -2,7 +2,7 @@
 export default function AboutPage() {
   const facts = [
     {
-      label: "WHO FUNDS IT",
+      label: "WHO STARTED AND FUNDS IT",
       value:
         "Carolinas Gateway Partnership, an economic development organization for Edgecombe County, Rocky Mount and Tarboro.",
     },
@@ -56,9 +56,9 @@ export default function AboutPage() {
 
               <p className="max-w-[900px] text-[19px] leading-[1.6] text-ink-2 sm:text-[21px]">
                 On Rocky Mount’s Terms is a public education and advocacy
-                campaign run by Garvey Labs and funded by Carolinas Gateway
-                Partnership. Garvey Labs works here for Carolinas Gateway
-                Partnership, not for the developer.
+                campaign run by Garvey Labs. Carolinas Gateway Partnership
+                initiated it and funds it. Garvey Labs works here for
+                Carolinas Gateway Partnership, not for the developer.
               </p>
             </div>
           </div>
@@ -105,35 +105,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* About Carolinas Gateway Partnership */}
-      <section className="bg-parchment py-[72px]">
-        <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-[18px] px-6">
-          <h2 className="text-[clamp(28px,3.2vw,42px)] font-black leading-[1.05] text-forest">
-            About Carolinas Gateway Partnership
-          </h2>
-
-          <p className="max-w-[1050px] text-[18px] leading-[1.6] text-ink-2 sm:text-[19px]">
-            Carolinas Gateway Partnership (CGP) is dedicated to the economic
-            development of Eastern North Carolina, specifically Edgecombe
-            County, the City of Rocky Mount and the Town of Tarboro. It works
-            closely with emerging and existing industries to create new jobs,
-            investment and long-term economic opportunity for all residents of
-            the region.
-          </p>
-
-          <p className="max-w-[1050px] text-[18px] leading-[1.6] text-ink-2 sm:text-[19px]">
-            CGP has engaged Garvey Labs to lead a public education and
-            community engagement campaign that promotes transparency and
-            gives all residents the opportunity to engage and be heard.
-          </p>
-
-          <p className="max-w-[1050px] text-[18px] leading-[1.6] text-ink-2 sm:text-[19px]">
-            CGP’s work includes bringing projects like this campus to the
-            region. We say so here so you can weigh what you read and check it
-            against the documents we post.
-          </p>
-        </div>
-      </section>
+      
 
       {/* What we will and won't do */}
       <section className="bg-forest py-20 pb-24 text-parchment">

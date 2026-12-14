@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 
 const navigation = [
-  { label: "The Scorecard", href: "#scorecard", page: "scorecard" },
+  { label: "The Terms", href: "#terms", page: "terms" },
   { label: "The Campus", href: "#campus", page: "campus" },
   { label: "Get Involved", href: "#get-involved", page: "get-involved" },
   { label: "About", href: "#about", page: "about" },
@@ -30,7 +30,7 @@ export default function Header() {
 
       const pages = [
         "home",
-        "scorecard",
+        "terms",
         "campus",
         "get-involved",
         "about",
@@ -91,15 +91,6 @@ export default function Header() {
             data-ask-open
           >
             Ask a question
-          </a>
-
-          <a
-            href="/previous-cufd"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center whitespace-nowrap text-[15px] xl:text-[16px] font-bold text-forest no-underline transition-colors hover:text-gold-deep"
-          >
-            Previous CUFD Site
           </a>
 
           <a
@@ -179,19 +170,11 @@ export default function Header() {
           className="flex min-h-13 items-center border-b border-rule-soft text-[19px] font-extrabold text-forest no-underline"
           href="#questions"
           data-ask-open
+          onClick={() => setMenuOpen(false)}
         >
           Ask a question
         </a>
 
-        <a
-          href="/previous-cufd"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setMenuOpen(false)}
-          className="flex min-h-13 items-center border-b border-rule-soft text-[19px] font-extrabold text-forest no-underline"
-        >
-          Previous CUFD Site
-        </a>
 
         <a
           href="#signup"

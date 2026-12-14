@@ -21,6 +21,8 @@ export default function SignUpForm({
     alerts: false,
     speaking: false,
     volunteering: false,
+    jobfairs: false,
+    bizfairs: false,
   });
 
   const inputClass =
@@ -174,6 +176,14 @@ export default function SignUpForm({
             key: "volunteering" as const,
             label: "Volunteering",
           },
+          {
+            key: "jobfairs" as const,
+            label: "Job and training fairs",
+          },
+          {
+            key: "bizfairs" as const,
+            label: "Business and supplier fairs",
+          },
         ].map((item) => (
           <label
             key={item.key}
@@ -182,6 +192,7 @@ export default function SignUpForm({
             <input
               type="checkbox"
               name={item.key}
+              value="true"
               checked={interests[item.key]}
               onChange={() => toggleInterest(item.key)}
               className="h-[22px] w-[22px] accent-forest"
@@ -190,6 +201,12 @@ export default function SignUpForm({
           </label>
         ))}
       </fieldset>
+
+      <p className="text-[14px] leading-relaxed text-ink-3">
+        We’ll tell you when and where fairs are held. You register with the
+        host yourself, and we never share your details with the developer or
+        its contractors.
+      </p>
 
       <div className="flex flex-col gap-4">
         <button

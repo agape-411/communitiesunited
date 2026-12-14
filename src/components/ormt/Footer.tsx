@@ -1,8 +1,7 @@
-
 import Logo from "./Logo";
 
 const footerLinks = [
-  { label: "The Terms", href: "#scorecard" },
+  { label: "The Terms", href: "#terms" },
   { label: "About", href: "#about" },
   { label: "The Campus", href: "#campus" },
   { label: "Sources", href: "#sources" },
@@ -16,7 +15,6 @@ export default function Footer() {
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-6 py-16 pb-10 sm:px-8">
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-start">
           <div className="flex flex-col gap-5">
-
             <div className="w-fit">
               <Logo light footer />
             </div>
@@ -58,8 +56,8 @@ export default function Footer() {
 
         <p className="max-w-[60em] text-[14px] leading-relaxed text-parchment sm:text-[15px]">
           A public education and advocacy campaign by Garvey Labs,
-          measured against the Grid-Positive standards. Funded by
-          Carolinas Gateway Partnership.
+          measured against the Grid-Positive standards. Initiated and funded
+          by Carolinas Gateway Partnership.
         </p>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-on-forest-3">

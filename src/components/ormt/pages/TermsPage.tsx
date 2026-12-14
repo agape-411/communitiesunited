@@ -2,10 +2,10 @@ import { standards, lastUpdatedDate } from "../data";
 import StatusChip from "../StatusChip";
 import StandardIcon from "../StandardIcon";
 
-export default function ScorecardPage() {
+export default function TermsPage() {
   return (
     <>
-      {/* Scorecard introduction */}
+      {/* Terms introduction */}
       <section className="py-[72px] pb-12">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-end justify-between gap-10 px-6 sm:px-8">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">

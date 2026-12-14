@@ -33,7 +33,7 @@ const campusTranscript = [
   "We score it on six public terms: developer pays, grid protected, local jobs, limits monitored, community voice and water protected. KDC, the developer, has agreed to all six in writing and in principle. Nothing is binding until the final agreements are signed.",
   "There are tradeoffs, too. It burns natural gas. Its air emissions would have to meet state and federal limits, and would be monitored 24/7. It makes sound day and night, which would be monitored 24/7 to keep it within agreed limits at the property line. Most of the jobs are in construction: an estimated 500 to 1,000, with a goal of training 300 to 500 local students and job seekers through public schools, community colleges and OIC.",
   "Nothing has been approved. The City decides the rezoning in four steps: the application is filed, City staff review it, the Planning Board holds a public hearing, and City Council votes. You can speak at the last two. The State decides the air permits.",
-  "Read the terms and get the hearing dates at rockymountonourterms.com. A public education and advocacy campaign by Garvey Labs. Sponsored by Carolinas Gateway Partnership.",
+  "Read the terms and get the hearing dates at rockymountonourterms.com. A public education and advocacy campaign by Garvey Labs. Initiated and funded by Carolinas Gateway Partnership.",
 ];
 
 function Eyebrow({ children }: { children: ReactNode }) {
@@ -99,7 +99,7 @@ export default function HomePage() {
               </a>
 
               <a
-                href="#scorecard"
+                href="#terms"
                 className="inline-flex min-h-[52px] items-center justify-center rounded-sm border-2 border-forest px-7 text-[16px] font-extrabold text-forest no-underline transition-colors hover:bg-forest hover:text-parchment sm:text-[17px]"
               >
                 See the Terms
@@ -157,10 +157,10 @@ export default function HomePage() {
             </p>
 
             <a
-              href="#scorecard"
+              href="#terms"
               className="self-start text-[15px] font-bold text-parchment underline underline-offset-4 hover:text-gold"
             >
-              See the full scorecard
+              See the full terms
             </a>
           </aside>
         </div>
