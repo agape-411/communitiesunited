@@ -230,11 +230,6 @@ export default function SignUpForm({
           </a>
           .
         </p>
-
-        <p className="font-mono text-[11px] text-ink-3">
-          Signup processing will be connected in a later implementation
-          stage.
-        </p>
       </div>
     </form>
   );

@@ -106,7 +106,7 @@ export default function PrivacyPage() {
             Privacy
           </div>
 
-          <h1 className="max-w-[1050px] text-[clamp(38px,5.4vw,72px)] leading-[1.06] font-extrabold tracking-[-0.045em]">
+          <h1 className="max-w-[1050px] text-[clamp(38px,4.8vw,64px)] leading-[1.04] font-extrabold tracking-[-0.035em]">
             What we collect, and what we do with it.
           </h1>
 
@@ -145,7 +145,7 @@ export default function PrivacyPage() {
               key={section.title}
               className="flex min-w-0 flex-col gap-4 border-t border-[var(--rule)] pt-6"
             >
-              <h2 className="text-[21px] leading-[1.2] font-extrabold tracking-[-0.025em] sm:text-[23px]">
+              <h2 className="text-[20px] leading-[1.2] font-extrabold tracking-[-0.02em] sm:text-[22px]">
                 {section.title}
               </h2>
 

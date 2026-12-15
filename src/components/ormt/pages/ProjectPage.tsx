@@ -338,7 +338,7 @@ function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="font-display text-[clamp(28px,3.2vw,42px)] font-black leading-[1.05] tracking-tight text-forest">
+      <h2 className="font-display text-[clamp(28px,3.2vw,42px)] leading-[1.08] font-black tracking-tight text-forest">
         {title}
       </h2>
       {description && (
@@ -653,7 +653,7 @@ export default function ProjectPage() {
             The Campus
           </p>
 
-          <h1 className="max-w-[15em] font-display text-[clamp(38px,5.4vw,72px)] font-black leading-[0.98] tracking-tight text-forest">
+          <h1 className="max-w-[15em] font-display text-[clamp(38px,4.8vw,64px)] leading-[1.02] font-black  tracking-tight text-forest">
             Rocky Mount Technology &amp; Energy Campus
           </h1>
 

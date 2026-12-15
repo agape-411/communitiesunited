@@ -50,7 +50,7 @@ export default function AboutPage() {
                 About
               </div>
 
-              <h1 className="max-w-[13em] text-[clamp(42px,5.4vw,76px)] font-black leading-[0.98] tracking-[-0.005em] text-forest">
+              <h1 className="max-w-[13em] text-[clamp(40px,4.8vw,64px)] font-black leading-[1.02] font-black tracking-[-0.005em] text-forest">
                 Who runs this, and who pays for it.
               </h1>
 
@@ -68,7 +68,7 @@ export default function AboutPage() {
       {/* The short version */}
       <section className="border-y border-rule bg-white py-[72px]">
         <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-7 px-6">
-          <h2 className="text-[clamp(28px,3.2vw,42px)] font-black leading-[1.05] text-forest">
+          <h2 className="text-[clamp(28px,3.2vw,38px)] font-black leading-[1.08] font-black text-forest">
             The short version
           </h2>
 

@@ -106,7 +106,7 @@ export default function SourcesPage() {
             Sources
           </div>
 
-          <h1 className="max-w-[1000px] text-[clamp(38px,5.4vw,72px)] leading-[1.06] font-extrabold tracking-[-0.045em]">
+          <h1 className="max-w-[1000px] text-[clamp(38px,4.8vw,64px)] leading-[1.04] font-extrabold tracking-[-0.035em]">
             Every number, with its source.
           </h1>
 

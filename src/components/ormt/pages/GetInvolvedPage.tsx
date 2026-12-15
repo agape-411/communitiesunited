@@ -42,7 +42,7 @@ export default function GetInvolvedPage() {
             Get Involved
           </div>
 
-          <h1 className="max-w-[13em] text-[clamp(42px,5.4vw,76px)] font-black leading-[0.98] tracking-[-0.005em] text-forest">
+          <h1 className="max-w-[13em] text-[clamp(40px,4.8vw,64px)] font-black leading-[1.02] font-black tracking-[-0.005em] text-forest">
             Be heard before the vote.
           </h1>
 
@@ -84,7 +84,7 @@ export default function GetInvolvedPage() {
           <div className="flex min-w-0 flex-col gap-4">
             <h2
               id="signup-heading"
-              className="text-[clamp(28px,3.2vw,42px)] font-black leading-[1.05] text-forest"
+              className="text-[clamp(28px,3.2vw,38px)] font-black leading-[1.08] font-black text-forest"
             >
               Sign up for updates
             </h2>
@@ -112,7 +112,7 @@ export default function GetInvolvedPage() {
           <div className="flex min-w-0 flex-col gap-4">
             <h2
               id="email-heading"
-              className="text-[clamp(28px,3.2vw,42px)] font-black leading-[1.05] text-forest"
+              className="text-[clamp(28px,3.2vw,38px)] font-black leading-[1.08] font-black text-forest"
             >
               Send a short email
             </h2>
@@ -213,7 +213,7 @@ export default function GetInvolvedPage() {
 
             <h2
               id="speak-heading"
-              className="text-[clamp(28px,3.2vw,42px)] font-black leading-[1.05] text-parchment"
+              className="text-[clamp(28px,3.2vw,38px)] font-black leading-[1.08] font-black text-parchment"
             >
               A few minutes at the microphone can move a vote.
             </h2>
@@ -252,7 +252,7 @@ export default function GetInvolvedPage() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className="text-[22px] font-extrabold text-parchment">
+            <h3 className="text-[20px] font-extrabold text-parchment">
               Three tips
             </h3>
 

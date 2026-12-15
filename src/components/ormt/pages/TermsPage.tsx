@@ -13,7 +13,7 @@ export default function TermsPage() {
               The Terms
             </p>
 
-            <h1 className="max-w-[850px] font-display text-[clamp(42px,5.4vw,76px)] font-black leading-[1.04] tracking-tight text-forest">
+            <h1 className="max-w-[850px] font-display text-[clamp(40px,4.8vw,64px)] font-black leading-[1.02] font-black tracking-tight text-forest">
               Six standards. Scored in writing.
             </h1>
 
@@ -164,7 +164,7 @@ export default function TermsPage() {
                     </span>
                   </div>
 
-                  <h2 className="font-display text-[26px] font-black leading-[1.05] text-forest">
+                  <h2 className="font-display text-[24px] font-black leading-[1.08] text-forest">
                     {standard.label}
                   </h2>
                 </div>
@@ -222,7 +222,7 @@ export default function TermsPage() {
       <section className="bg-forest py-16 text-parchment">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-8 px-6 sm:px-8">
           <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-3">
-            <h2 className="font-display text-[clamp(28px,3.2vw,40px)] font-black leading-tight">
+            <h2 className="font-display text-[clamp(28px,3.2vw,36px)] font-black leading-[1.08] font-black">
               Get an alert when a score changes.
             </h2>
 

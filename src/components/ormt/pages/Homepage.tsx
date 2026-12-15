@@ -57,7 +57,7 @@ function SectionHeading({
     <div className="flex max-w-[760px] flex-col gap-3.5">
       <Eyebrow>{eyebrow}</Eyebrow>
 
-      <h2 className="font-display text-[clamp(30px,3.8vw,50px)] font-black leading-[1.04] tracking-tight text-forest">
+      <h2 className="font-display text-[clamp(30px,3.2vw,42px)] font-black leading-[1.08] tracking-tight text-forest">
         {title}
       </h2>
 
@@ -79,7 +79,7 @@ export default function HomePage() {
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
             <Eyebrow>Rocky Mount, North Carolina</Eyebrow>
 
-            <h1 className="max-w-[900px] font-display text-[clamp(44px,6.4vw,88px)] font-black leading-[0.96] tracking-[-0.01em] text-forest">
+            <h1 className="max-w-[820px] font-display text-[clamp(44px,5.2vw,68px)] font-black leading-[1.02] tracking-[-0.01em] text-forest">
               Rocky Mount can grow and get a fair deal.
             </h1>
 
@@ -284,7 +284,7 @@ export default function HomePage() {
           <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-[18px]">
             <Eyebrow>The campus</Eyebrow>
 
-            <h2 className="font-display text-[clamp(30px,3.8vw,50px)] font-black leading-[1.04] tracking-tight text-parchment">
+            <h2 className="font-display text-[clamp(30px,3.2vw,42px)] font-black leading-[1.08] tracking-tight text-parchment">
               The first project we’re scoring
             </h2>
 
@@ -615,7 +615,7 @@ export default function HomePage() {
                   </svg>
                 )}
 
-                <h3 className="font-display text-[24px] font-black text-forest">
+                <h3 className="font-display text-[21px] font-black text-forest">
                   {card.title}
                 </h3>
 
