@@ -40,6 +40,12 @@ const anchorPages: Record<string, Page> = {
   email: "get-involved",
   speak: "get-involved",
   s1: "sources",
+  different: "campus",
+  protections: "campus",
+  benefits: "campus",
+  tradeoffs: "campus",
+  decision: "campus",
+  questions: "campus",
 };
 
 const validPages: Page[] = [
@@ -53,7 +59,6 @@ const validPages: Page[] = [
 ];
 
 function resolvePage(hash: string): Page {
-  // Keep old #project links working by redirecting them to Campus.
   if (hash === "project") {
     return "campus";
   }
@@ -75,11 +80,13 @@ export default function ORMSite() {
       const nextPage = resolvePage(hash);
 
       setCurrentPage(nextPage);
-      setTargetAnchor(anchorPages[hash] ? hash : null);
+
+      const isSectionAnchor = Boolean(anchorPages[hash]);
+      setTargetAnchor(isSectionAnchor ? hash : null);
 
       document.title = pageTitles[nextPage];
 
-      if (!anchorPages[hash]) {
+      if (!isSectionAnchor) {
         window.scrollTo({
           top: 0,
           behavior: "auto",

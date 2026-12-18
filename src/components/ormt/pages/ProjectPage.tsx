@@ -1,5 +1,104 @@
 const filedDate = "December 15, 2026";
 
+function ProtectionIcon({
+  icon,
+  className = "h-9 w-9 shrink-0 text-parchment",
+}: {
+  icon: string;
+  className?: string;
+}) {
+  const common = {
+    viewBox: "0 0 56 56",
+    className,
+    fill: "none",
+    "aria-hidden": true as const,
+  };
+
+  switch (icon) {
+    case "1":
+      return (
+        <svg {...common}>
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M41 15 C38 9 18 8 16 17 C14 27 42 26 41 38 C40 48 17 47 14 40" />
+            <path d="M28 4 L28 52" />
+          </g>
+        </svg>
+      );
+
+    case "2":
+      return (
+        <svg {...common}>
+          <circle
+            cx="28"
+            cy="28"
+            r="25"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+          />
+          <path
+            d="M31 9 L17 31 L27 31 L24 47 L39 24 L29 24 Z"
+            fill="currentColor"
+          />
+        </svg>
+      );
+
+    case "4":
+      return (
+        <svg {...common}>
+          <g fill="none" stroke="currentColor" strokeLinecap="round">
+            <path d="M6 40 A22 22 0 0 1 50 40" strokeWidth="5" />
+            <path d="M28 40 L40 22" strokeWidth="5" />
+            <path d="M2 49 L54 49" strokeWidth="3" />
+          </g>
+          <circle cx="28" cy="40" r="4.5" fill="currentColor" />
+        </svg>
+      );
+
+    case "5":
+      return (
+        <svg {...common}>
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M6 10 L50 10 L50 36 L24 36 L13 47 L13 36 L6 36 Z" />
+            <path d="M15 20 L41 20" />
+            <path d="M15 27 L33 27" />
+          </g>
+        </svg>
+      );
+
+    case "6":
+      return (
+        <svg {...common}>
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M28 5 C28 5 11 24 11 35 A17 17 0 0 0 45 35 C45 24 28 5 28 5 Z" />
+            <path d="M20 36 A8 8 0 0 0 28 44" />
+          </g>
+        </svg>
+      );
+
+    default:
+      return null;
+  }
+}
+
 const comparisonRows = [
   {
     issue: "Power",
@@ -8,15 +107,14 @@ const comparisonRows = [
     elsewhereSource: "s4",
     campus:
       "The campus would make its own power and draw none from the City’s electric system.",
-    status: "In the proposal",
-    agreed: false,
+    status: "KDC agreed",
+    agreed: true,
   },
   {
     issue: "Water",
     elsewhere:
       "Use varies widely. Many use no more than a large office building, and a few use far more, often for cooling.",
-    campus:
-      "No drinking water and no non-potable water for cooling or power.",
+    campus: "No drinking or non-potable water for cooling or power.",
     status: "KDC agreed",
     agreed: true,
   },
@@ -26,16 +124,26 @@ const comparisonRows = [
       "Tax breaks are common. Virginia’s sales tax exemption for data centers was worth $928 million in one year.",
     elsewhereSource: "s5",
     campus:
-      "The developer would pay full City property taxes on its buildings, power plant and equipment, plus rent for the City’s land. State and county tax terms are separate decisions.",
-    status: "In the proposal",
-    agreed: false,
+      "No tax breaks. KDC has agreed to pay a minimum of $87.5 million a year for 20 years, covering all City and County property taxes.",
+    status: "KDC agreed",
+    agreed: true,
+  },
+  {
+    issue: "Local infrastructure",
+    elsewhere:
+      "Upgrades the project needs are often left to the community to pay for.",
+    campus:
+      "$50 million from KDC to improve and modernize the City’s wastewater treatment plant.",
+    status: "KDC agreed",
+    agreed: true,
   },
   {
     issue: "Land",
-    elsewhere: "The developer often buys the site.",
-    campus: "The City would keep the land and collect rent.",
-    status: "In the proposal",
-    agreed: false,
+    elsewhere: "The developer often buys the site, often open land.",
+    campus:
+      "The City would keep the land, lease it and collect rent. The site sits beside the City’s wastewater treatment plant and a rock quarry, land that’s hard to use for homes.",
+    status: "KDC agreed",
+    agreed: true,
   },
   {
     issue: "Jobs",
@@ -60,7 +168,7 @@ const comparisonRows = [
 
 const protections = [
   {
-    icon: "01",
+    icon: "1",
     title: "Your wallet",
     items: [
       { agreed: true, text: "The developer pays for the roads, lines and upgrades the campus needs" },
@@ -69,7 +177,7 @@ const protections = [
     ],
   },
   {
-    icon: "02",
+    icon: "2",
     title: "Your electric service",
     items: [
       { agreed: true, text: "No new load and no project costs on the City’s electric system" },
@@ -79,7 +187,7 @@ const protections = [
     ],
   },
   {
-    icon: "06",
+    icon: "6",
     title: "Your water",
     items: [
       { agreed: true, text: "No drinking or non-potable water for cooling or power" },
@@ -88,7 +196,7 @@ const protections = [
     ],
   },
   {
-    icon: "04",
+    icon: "4",
     title: "Your air",
     items: [
       { agreed: true, text: "Independent air monitoring, with results on a public dashboard" },
@@ -98,7 +206,7 @@ const protections = [
     ],
   },
   {
-    icon: "04",
+    icon: "4",
     title: "Your peace and quiet",
     items: [
       { agreed: true, text: "Enforceable sound limits at the property line, independently monitored" },
@@ -107,7 +215,7 @@ const protections = [
     ],
   },
   {
-    icon: "05",
+    icon: "5",
     title: "Your say",
     items: [
       { agreed: true, text: "Public meetings before every vote" },
@@ -122,8 +230,20 @@ const shortTermBenefits = [
   {
     title: "Construction jobs",
     description: "An estimated 500 to 1,000 jobs while the campus is built.",
-    status: "In the proposal",
+    status: "KDC estimate",
     source: "s2",
+  },
+  {
+    title: "$100 million to the City during construction",
+    description:
+      "$50 million when construction starts and another $50 million a year later.",
+    status: "KDC agreed",
+  },
+  {
+    title: "Wastewater plant upgrades",
+    description:
+      "$50 million to improve and modernize the City’s wastewater treatment plant.",
+    status: "KDC agreed",
   },
   {
     title: "Paid training",
@@ -147,10 +267,23 @@ const shortTermBenefits = [
 
 const longTermBenefits = [
   {
-    title: "City property taxes and rent",
+    title: "$87.5 million a year, at minimum",
     description:
-      "Taxes on the buildings, power plant and equipment, and rent on land the City still owns.",
-    status: "In the proposal",
+      "For 20 years, covering all City and County property taxes. That’s at least $1.75 billion. No tax breaks.",
+    status: "KDC agreed",
+    source: "s10",
+  },
+  {
+    title: "A modernized wastewater plant",
+    description:
+      "Upgrades paid for by KDC that serve the whole city for decades.",
+    status: "KDC agreed",
+  },
+  {
+    title: "Hard-to-use land put to work",
+    description:
+      "The site sits beside the wastewater treatment plant and a rock quarry, land poorly suited to homes. The City keeps ownership and collects rent.",
+    status: "KDC agreed",
   },
   {
     title: "A stronger City in emergencies",
@@ -298,7 +431,7 @@ const questions = [
   {
     question: "Does the developer get a tax break?",
     answer:
-      "Not from the City, under the proposal: the developer would pay full City property taxes on what it builds. Any county incentive would be decided by the county at its own public hearing. North Carolina also has a sales tax exemption for qualifying data centers, which is a state program.",
+      "No. KDC has agreed to pay a minimum of $87.5 million a year for 20 years, covering all City and County property taxes. North Carolina has a statewide sales tax exemption for qualifying data centers. That’s a state program, separate from this agreement.",
   },
   {
     question: "Are you for or against the project?",
@@ -326,30 +459,31 @@ function SectionHeading({
   eyebrow,
   title,
   description,
+  dark = false,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
+  dark?: boolean;
 }) {
   return (
     <div className="flex max-w-[780px] flex-col gap-3">
       {eyebrow && (
-        <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
+        <p className={`font-mono text-[13px] font-semibold uppercase tracking-[0.14em] ${dark ? "text-gold" : "text-gold-deep"}`}>
           {eyebrow}
         </p>
       )}
-      <h2 className="font-display text-[clamp(28px,3.2vw,42px)] leading-[1.08] font-black tracking-tight text-forest">
+      <h2 className={`font-display text-[clamp(28px,3.2vw,42px)] leading-[1.08] font-black tracking-tight ${dark ? "text-parchment" : "text-forest"}`}>
         {title}
       </h2>
       {description && (
-        <p className="max-w-[54em] text-[16px] leading-relaxed text-ink-2 sm:text-[18px]">
+        <p className={`max-w-[54em] text-[16px] leading-relaxed sm:text-[18px] ${dark ? "text-on-forest-2" : "text-ink-2"}`}>
           {description}
         </p>
       )}
     </div>
   );
 }
-
 function StatusTag({
   children,
   agreed = false,
@@ -643,6 +777,281 @@ function BenefitList({
   );
 }
 
+function ConceptSitePlan() {
+  const trees = [
+    [45, 387], [68, 209], [57, 580], [171, 901], [500, 13],
+    [484, 47], [593, 498], [208, 951], [543, 608], [538, 102],
+    [556, 282], [567, 703], [479, 951], [583, 408], [43, 705],
+    [27, 797], [116, 41], [36, 886], [61, 206], [568, 77],
+    [399, 48], [37, 908], [316, 31], [30, 82], [50, 916],
+    [574, 96], [594, 400], [45, 841], [553, 460], [424, 11],
+    [7, 56], [543, 449], [557, 486], [55, 142], [174, 897],
+    [51, 618], [183, 28], [567, 156], [395, 947], [304, 925],
+    [248, 18], [235, 32], [579, 942], [361, 69], [182, 905],
+    [570, 255], [564, 84], [391, 909], [54, 351], [106, 65],
+    [521, 24], [56, 116], [592, 676], [69, 593], [553, 795],
+    [28, 605], [67, 931], [316, 942], [110, 47], [424, 43],
+    [581, 790], [48, 220], [530, 929], [26, 397], [109, 23],
+    [565, 885], [57, 388], [544, 132], [556, 748], [130, 891],
+    [588, 164], [73, 927], [590, 858], [502, 941], [35, 57],
+    [548, 642], [245, 40], [422, 901], [18, 118], [436, 896],
+    [565, 765], [24, 749], [357, 58], [579, 506], [18, 633],
+    [31, 179], [552, 799], [556, 251], [25, 150], [49, 601],
+    [357, 55], [423, 51], [40, 457], [43, 139], [8, 508],
+    [48, 417], [470, 37], [568, 782], [549, 953], [568, 499],
+    [60, 613], [42, 65], [530, 921], [568, 155], [355, 920],
+  ];
+
+  const buildings = [110, 260, 410, 560].flatMap((y) => [
+    { x: 150, y },
+    { x: 350, y },
+  ]);
+
+  const turbines = Array.from({ length: 17 }, (_, i) => [
+    { x: 266, y: 122 + i * 33 },
+    { x: 304, y: 122 + i * 33 },
+  ]).flat();
+
+  const coolingYards = [110, 260, 410, 560].flatMap((y) =>
+    Array.from({ length: 8 }, (_, i) => ({
+      left: { x: 124, y: y + 22 + i * 34 },
+      right: { x: 476, y: y + 22 + i * 34 },
+    }))
+  );
+
+  return (
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
+      <figure className="m-0 min-w-0">
+        <svg
+          className="block h-auto w-full rounded-md"
+          viewBox="0 0 600 960"
+          role="img"
+          aria-label="Preliminary campus concept showing eight data center buildings, a central power plant with turbine modules, cooling yards, a gas compressor, a control and maintenance building, and surrounding wooded land."
+        >
+          <rect width="600" height="960" rx="8" fill="#5E8068" />
+
+          {trees.map(([cx, cy], i) => (
+            <circle
+              key={`tree-${i}`}
+              cx={cx}
+              cy={cy}
+              r={i % 3 === 0 ? 15 : i % 3 === 1 ? 11 : 9}
+              fill={i % 2 === 0 ? "#4F7360" : "#43664F"}
+            />
+          ))}
+
+          {/* Campus boundary */}
+          <rect
+            x="90"
+            y="90"
+            width="420"
+            height="776"
+            rx="10"
+            fill="#EAE2D3"
+            stroke="#1B3A2D"
+            strokeWidth="3"
+            strokeDasharray="10 8"
+          />
+
+          {/* Eight data center buildings */}
+          {buildings.map(({ x, y }, i) => (
+            <g key={`building-${i}`}>
+              <rect
+                x={x}
+                y={y}
+                width="100"
+                height="128"
+                rx="3"
+                fill="#1B3A2D"
+              />
+              <rect
+                x={x + 8}
+                y={y + 8}
+                width="84"
+                height="112"
+                fill="#2A5040"
+              />
+            </g>
+          ))}
+
+          {/* Cooling yards along the outer edges */}
+          <rect x="104" y="110" width="40" height="278" rx="3" fill="#A9BDAF" />
+          <rect x="456" y="110" width="40" height="278" rx="3" fill="#A9BDAF" />
+          <rect x="104" y="410" width="40" height="278" rx="3" fill="#A9BDAF" />
+          <rect x="456" y="410" width="40" height="278" rx="3" fill="#A9BDAF" />
+
+          {coolingYards.map((yard, i) => (
+            <g key={`cooling-${i}`}>
+              <circle cx={yard.left.x} cy={yard.left.y} r="11" fill="#4F7360" />
+              <circle cx={yard.right.x} cy={yard.right.y} r="11" fill="#4F7360" />
+            </g>
+          ))}
+
+          {/* Central power plant and 34 turbine modules */}
+          <rect
+            x="256"
+            y="110"
+            width="88"
+            height="578"
+            rx="4"
+            fill="#F5F0E8"
+            stroke="#C8963E"
+            strokeWidth="3"
+          />
+
+          {turbines.map(({ x, y }, i) => (
+            <rect
+              key={`turbine-${i}`}
+              x={x}
+              y={y}
+              width="30"
+              height="22"
+              rx="2"
+              fill="#C8963E"
+            />
+          ))}
+
+          {/* Gas compressor */}
+          <rect
+            x="104"
+            y="712"
+            width="120"
+            height="70"
+            rx="3"
+            fill="#8A5E1A"
+          />
+          {[120, 142, 164, 186, 208].map((x) => (
+            <circle key={x} cx={x} cy="747" r="7" fill="#F5F0E8" />
+          ))}
+
+          {/* Control and maintenance building */}
+          <rect
+            x="300"
+            y="712"
+            width="196"
+            height="70"
+            rx="3"
+            fill="#F5F0E8"
+            stroke="#1B3A2D"
+            strokeWidth="3"
+          />
+          <rect x="316" y="726" width="164" height="14" fill="#A9BDAF" />
+
+          {/* Entrance and access road */}
+          <rect x="104" y="800" width="392" height="10" rx="5" fill="#A9BDAF" />
+          <rect x="292" y="810" width="16" height="66" fill="#A9BDAF" />
+          <path
+            d="M300 905 V879"
+            stroke="#C8963E"
+            strokeWidth="10"
+            strokeLinecap="round"
+          />
+          <path d="M0 930 H600" stroke="#D3C6AC" strokeWidth="22" />
+          <text x="20" y="937" fontSize="16" fontWeight="700" fill="#1B3A2D">
+            Road
+          </text>
+
+          {/* Numbered plan references */}
+          {[
+            { n: "1", x: 200, y: 174 },
+            { n: "2", x: 300, y: 96 },
+            { n: "3", x: 124, y: 90 },
+            { n: "4", x: 104, y: 712 },
+            { n: "5", x: 496, y: 712 },
+            { n: "6", x: 40, y: 46 },
+          ].map(({ n, x, y }) => (
+            <g key={n}>
+              <circle
+                cx={x}
+                cy={y}
+                r="17"
+                fill="#C8963E"
+                stroke="#1B3A2D"
+                strokeWidth="2"
+              />
+              <text
+                x={x}
+                y={y + 7}
+                textAnchor="middle"
+                fontSize="20"
+                fontWeight="800"
+                fill="#1B3A2D"
+              >
+                {n}
+              </text>
+            </g>
+          ))}
+
+          <text
+            x="580"
+            y="60"
+            textAnchor="end"
+            fontSize="16"
+            fontWeight="700"
+            fill="#F5F0E8"
+          >
+            Concept layout · not a site plan · not to scale
+          </text>
+        </svg>
+
+        <figcaption className="mt-3 text-[13px] leading-relaxed text-ink-3">
+          Based on KDC’s preliminary layout: about 170 acres of a site of about
+          1,100 acres.
+        </figcaption>
+      </figure>
+
+      <ol className="m-0 flex list-none flex-col gap-5 p-0">
+        {[
+          {
+            title: "Eight data center buildings",
+            description: "Each about 500 by 500 feet, in two rows of four.",
+          },
+          {
+            title: "Power plant at the center",
+            description:
+              "About 34 gas turbine modules with emission controls, with the data center buildings around them.",
+          },
+          {
+            title: "Cooling yards",
+            description:
+              "One for each pair of buildings, on the outer edges.",
+          },
+          {
+            title: "Gas compressor",
+            description: "Where the pipeline enters the campus.",
+          },
+          {
+            title: "Control and maintenance building",
+            description: "At the entrance, with parking.",
+          },
+          {
+            title: "Woods kept as a buffer",
+            description:
+              "The campus would use a small part of the site. We’re asking that most of the rest stay wooded.",
+          },
+        ].map((item, i) => (
+          <li
+            key={item.title}
+            className="flex gap-4 border-b border-rule pb-4 last:border-0"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold font-mono text-[15px] font-bold text-forest">
+              {i + 1}
+            </span>
+            <div>
+              <h3 className="font-display text-[16px] font-black text-forest">
+                {item.title}
+              </h3>
+              <p className="mt-1 text-[14px] leading-relaxed text-ink-2">
+                {item.description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function ProjectPage() {
   return (
     <>
@@ -720,7 +1129,7 @@ export default function ProjectPage() {
               ["How it’s different", "#different"],
               ["Protections", "#protections"],
               ["Benefits", "#benefits"],
-              ["Tradeoffs", "#tradeoffs"],
+                            ["Tradeoffs", "#tradeoffs"],
               ["How it’s decided", "#decision"],
               ["Questions", "#questions"],
             ].map(([label, href]) => (
@@ -736,6 +1145,44 @@ export default function ProjectPage() {
         </div>
       </section>
 
+      {/* Financial commitments */}
+      <section id="money" className="scroll-mt-28 bg-forest py-14 text-parchment sm:py-16 lg:py-[72px]">
+        <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8 px-6 sm:px-8">
+          <SectionHeading dark title="What Rocky Mount would receive" description="KDC has agreed to these payments in writing and in principle. They become binding when the final agreements are signed, and they depend on the campus being approved and built." />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <article className="rounded-md border border-forest-line bg-[#244735] p-5 sm:p-7">
+              <StatusTag agreed>KDC agreed</StatusTag>
+              <p className="mt-4 font-display text-[clamp(34px,4vw,48px)] font-black leading-none text-gold">$87.5 million</p>
+              <h3 className="mt-2 font-display text-[20px] font-bold text-parchment">A year, at minimum, for 20 years</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-on-forest-2">Covers all City and County property taxes. That is at least $1.75 billion over 20 years. No tax breaks.</p>
+            </article>
+            <article className="rounded-md border border-forest-line bg-[#244735] p-5 sm:p-7">
+              <StatusTag agreed>KDC agreed</StatusTag>
+              <p className="mt-4 font-display text-[clamp(34px,4vw,48px)] font-black leading-none text-gold">$50 million</p>
+              <h3 className="mt-2 font-display text-[20px] font-bold text-parchment">Wastewater treatment plant</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-on-forest-2">For improvements and modernization of the City’s wastewater treatment plant.</p>
+            </article>
+            <article className="rounded-md border border-forest-line bg-[#244735] p-5 sm:p-7">
+              <StatusTag agreed>KDC agreed</StatusTag>
+              <p className="mt-4 font-display text-[clamp(34px,4vw,48px)] font-black leading-none text-gold">$50 million</p>
+              <h3 className="mt-2 font-display text-[20px] font-bold text-parchment">When construction starts</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-on-forest-2">Paid to the City at the start of construction.</p>
+            </article>
+            <article className="rounded-md border border-forest-line bg-[#244735] p-5 sm:p-7">
+              <StatusTag agreed>KDC agreed</StatusTag>
+              <p className="mt-4 font-display text-[clamp(34px,4vw,48px)] font-black leading-none text-gold">$50 million</p>
+              <h3 className="mt-2 font-display text-[20px] font-bold text-parchment">One year after construction starts</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-on-forest-2">Paid to the City on the first anniversary of the start of construction.</p>
+            </article>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 border-t border-forest-line pt-5 text-[14px] text-on-forest-2">
+            <a href="#sources" className="font-bold text-parchment underline underline-offset-4">Source</a>
+            <a href="#benefits" className="font-bold text-parchment underline underline-offset-4">All the benefits</a>
+          </div>
+        </div>
+      </section>
+
+
       {/* How the campus would run */}
       <section className="border-y border-rule bg-white py-14 sm:py-16 lg:py-[72px]">
         <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8 px-6 sm:px-8">
@@ -745,23 +1192,30 @@ export default function ProjectPage() {
           />
 
           <CampusDiagram />
+          
 
           <div className="grid grid-cols-1 gap-4 border-t-2 border-forest sm:grid-cols-2 xl:grid-cols-3">
             <article className="flex gap-4 py-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand font-mono font-bold text-forest">
-                01
+                <ProtectionIcon
+                  icon="2"
+                  className="h-10 w-10 shrink-0 text-forest"
+                />
               </div>
               <div>
                 <h3 className="font-bold text-forest">City electric system</h3>
                 <p className="mt-1 text-[15px] text-ink-2">
                   No power drawn from it.
                 </p>
-                <StatusTag>In the proposal</StatusTag>
+                <StatusTag agreed>KDC agreed</StatusTag>
               </div>
             </article>
             <article className="flex gap-4 py-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand font-mono font-bold text-forest">
-                02
+                <ProtectionIcon
+                  icon="6"
+                  className="h-10 w-10 shrink-0 text-forest"
+                />
               </div>
               <div>
                 <h3 className="font-bold text-forest">
@@ -775,14 +1229,17 @@ export default function ProjectPage() {
             </article>
             <article className="flex gap-4 py-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand font-mono font-bold text-forest">
-                03
+                <ProtectionIcon
+                  icon="1"
+                  className="h-10 w-10 shrink-0 text-forest"
+                />
               </div>
               <div>
                 <h3 className="font-bold text-forest">City-owned land</h3>
                 <p className="mt-1 text-[15px] text-ink-2">
                   Leased, not sold. The City would stay the owner.
                 </p>
-                <StatusTag>In the proposal</StatusTag>
+                <StatusTag agreed>KDC agreed</StatusTag>
               </div>
             </article>
           </div>
@@ -798,8 +1255,7 @@ export default function ProjectPage() {
               </a>
             </p>
             <p>
-              <StatusTag>In the proposal</StatusTag> Part of the project as
-              the developer has proposed it.
+              <StatusTag>KDC estimate</StatusTag> The developer&apos;s own estimate, not a commitment.
             </p>
             <p>
               <StatusTag>Our ask</StatusTag> Goes beyond the six standards.
@@ -811,6 +1267,153 @@ export default function ProjectPage() {
           </div>
         </div>
       </section>
+
+      {/* Concept design */}
+<section
+  id="design"
+  className="scroll-mt-28 border-b border-rule bg-parchment py-14 sm:py-16 lg:py-[72px]"
+>
+  <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8 px-6 sm:px-8">
+
+    {/* Split section heading */}
+    <div className="grid grid-cols-1 gap-5 border-b border-rule pb-7 md:grid-cols-[0.85fr_1.15fr] md:items-start md:gap-10">
+      <div>
+        <span className="font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-forest">
+          Concept design
+        </span>
+        <h2 className="mt-3 font-display text-[clamp(30px,4vw,44px)] font-black leading-tight text-forest">
+          A concept design, using the Grid-Positive Framework
+        </h2>
+      </div>
+      <p className="text-[15px] leading-relaxed text-ink-2 sm:text-[16px]">
+        This is a concept, not a site plan. The final design can’t be drawn
+        until an operator, the company that would run the data centers, signs
+        on, because each has its own building standards. What can be set now
+        are the rules any design has to meet. That’s the Grid-Positive
+        approach: design is the first community benefit, and the agreements
+        are what make it last.
+      </p>
+    </div>
+
+    {/* Campus plan and numbered key */}
+    <ConceptSitePlan />
+
+    {/* Design protections and community asks */}
+    <div className="grid grid-cols-1 gap-6 border-t border-rule pt-7 lg:grid-cols-3">
+
+      <section className="flex flex-col gap-4">
+        <h3 className="font-display text-[21px] font-black text-forest">
+          A neighbor people can live next to
+        </h3>
+        <ul className="flex list-none flex-col gap-4 p-0 text-[15px] leading-relaxed text-ink-2">
+          <li>
+            <strong className="block text-forest">
+              Sound limits at the property line
+            </strong>
+            Checked by independent monitoring.{" "}
+            <StatusTag agreed>KDC agreed</StatusTag>
+          </li>
+          <li>
+            <strong className="block text-forest">
+              No water for cooling or power
+            </strong>
+            No drinking or non-potable water. Any water for restrooms, fire
+            safety or a one-time system fill is disclosed and metered.{" "}
+            <StatusTag agreed>KDC agreed</StatusTag>
+          </li>
+          <li>
+            <strong className="block text-forest">
+              Power plant set away from homes
+            </strong>
+            The campus would sit at the end of the site farthest from the
+            nearest homes, with the power plant at its center and the data
+            center buildings around it. Final placement waits on a site study.{" "}
+            <StatusTag>Planned</StatusTag>
+          </li>
+          <li>
+            <strong className="block text-forest">
+              Turbines in sound enclosures, with emission controls
+            </strong>
+            Each turbine module housed to hold in sound, with equipment that
+            cuts nitrogen oxides as state air permits require.{" "}
+            <StatusTag>Planned</StatusTag>
+          </li>
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h3 className="font-display text-[21px] font-black text-forest">
+          Land and energy that serve the city
+        </h3>
+        <ul className="flex list-none flex-col gap-4 p-0 text-[15px] leading-relaxed text-ink-2">
+          <li>
+            <strong className="block text-forest">
+              Woods kept as a permanent buffer
+            </strong>
+            Most of the land the campus doesn’t use stays wooded, protected in
+            the zoning conditions. <StatusTag>Our ask</StatusTag>
+          </li>
+          <li>
+            <strong className="block text-forest">
+              Backup power for vital City services
+            </strong>
+            Power from the campus for vital services in an emergency, and
+            help for the City on peak demand days, at no cost to residents.{" "}
+            <StatusTag>Our ask</StatusTag>
+          </li>
+          <li>
+            <strong className="block text-forest">
+              A study of reusing waste heat
+            </strong>
+            In Stockholm, data center heat warms homes through a city heating
+            network. A study would show whether a nearby use, like a
+            greenhouse or the wastewater plant, could take it here.{" "}
+            <StatusTag>Our ask</StatusTag>
+          </li>
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h3 className="font-display text-[21px] font-black text-forest">
+          A campus that faces the community
+        </h3>
+        <ul className="flex list-none flex-col gap-4 p-0 text-[15px] leading-relaxed text-ink-2">
+          <li>
+            <strong className="block text-forest">
+              A concept site plan before the hearing
+            </strong>
+            Showing where things go, how far they are from homes, and the
+            buffers, before the Planning Board meets.{" "}
+            <StatusTag>Our ask</StatusTag>
+          </li>
+          <li>
+            <strong className="block text-forest">
+              A classroom at the front door
+            </strong>
+            Space in the control building for training and student visits, so
+            the campus has a public face. <StatusTag>Our ask</StatusTag>
+          </li>
+          <li>
+            <strong className="block text-forest">
+              Lighting that stays on the site
+            </strong>
+            Lights aimed down and shielded, so the campus doesn’t light up
+            the night sky or nearby yards. <StatusTag>Our ask</StatusTag>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    {/* Closing requirement */}
+    <div className="rounded-md bg-forest px-6 py-6 text-[16px] leading-relaxed text-parchment sm:px-7 sm:py-6 sm:text-[17px]">
+  <strong className="text-gold">Written in, not added on.</strong>{" "}
+  A design promise that isn’t required is often the first thing cut when
+  budgets get tight. Every item here belongs in the zoning conditions or
+  the development agreement, so whichever operator signs on has to meet it.
+</div>
+
+  </div>
+</section>
 
       {/* Comparison */}
       <section
@@ -839,7 +1442,7 @@ export default function ProjectPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody>
+                            <tbody>
                 {comparisonRows.map((item) => (
                   <tr
                     key={item.issue}
@@ -964,9 +1567,10 @@ export default function ProjectPage() {
       >
         <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8 px-6 sm:px-8">
           <SectionHeading
-            title="Protections for residents"
-            description="KDC has agreed in writing and in principle to the items with a check. We’re asking for the others too. All of them belong in the final zoning conditions, lease or development agreement."
-          />
+          title="Protections for residents"
+          description="KDC has agreed in writing and in principle to the items with a check. We’re asking for the others too. All of them belong in the final zoning conditions, lease or development agreement."
+          dark
+        />
 
           <div className="grid grid-cols-1 gap-x-12 gap-y-9 md:grid-cols-2">
             {protections.map((item) => (
@@ -975,9 +1579,7 @@ export default function ProjectPage() {
                 className="border-t border-forest-line pt-5"
               >
                 <h3 className="mb-4 flex items-center gap-3 font-display text-[21px] font-extrabold text-parchment sm:text-[22px]">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-forest-line font-mono text-[12px] font-bold text-gold">
-                    {item.icon}
-                  </span>
+                  <ProtectionIcon icon={item.icon} />
                   {item.title}
                 </h3>
                 <ul className="flex list-none flex-col gap-3 p-0">
@@ -987,15 +1589,33 @@ export default function ProjectPage() {
                       className="flex items-start gap-3 text-[15px] leading-relaxed text-on-forest-2 sm:text-[16px]"
                     >
                       <span
-                        aria-hidden="true"
-                        className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[12px] font-black ${
-                          point.agreed
-                            ? "bg-gold text-forest-deep"
-                            : "border border-parchment text-parchment"
-                        }`}
-                      >
-                        {point.agreed ? "✓" : "+"}
-                      </span>
+            aria-hidden="true"
+            className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center"
+          >
+            {point.agreed ? (
+              <svg viewBox="0 0 14 14" className="h-[14px] w-[14px]">
+                <path
+                  d="M2 7.5 L5.5 11 L12 3"
+                  fill="none"
+                  stroke="#C8963E"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 12 12" className="h-3 w-3">
+                <circle
+                  cx="6"
+                  cy="6"
+                  r="4.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+              </svg>
+            )}
+          </span>
                       <span>
                         <span className="sr-only">
                           {point.agreed ? "KDC agreed: " : "Our ask: "}
@@ -1027,7 +1647,7 @@ export default function ProjectPage() {
         </div>
       </section>
 
-            {/* Benefits */}
+      {/* Benefits */}
       <section
         id="benefits"
         className="scroll-mt-28 py-14 sm:py-16 lg:py-[72px]"
@@ -1122,26 +1742,33 @@ export default function ProjectPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-md bg-forest p-6 text-parchment sm:flex-row sm:items-center sm:gap-12 sm:p-8">
-            <h3 className="min-w-0 flex-[1_1_280px] font-display text-[clamp(30px,4.4vw,50px)] font-black leading-none text-parchment">
-              Property taxes and rent
-            </h3>
-            <p className="min-w-0 flex-[999_1_420px] text-[15px] leading-relaxed text-on-forest-2 sm:text-[17px]">
-              The developer would pay full City property taxes on
-              everything it builds, including the buildings, the power
-              plant and the equipment inside, and rent on land the City
-              still owns. We’ll post the expected amounts here when they’re
-              confirmed and public. None of this is binding yet.
-            </p>
-          </div>
+          <div className="flex flex-wrap items-center gap-x-12 gap-y-5 rounded-md bg-forest p-6 text-parchment sm:p-8">
+  <div className="min-w-0 flex-[1_1_280px] font-display text-[clamp(34px,4.4vw,50px)] font-black leading-none">
+    $87.5 million a year
+    <span className="mt-2.5 block text-[18px] font-bold leading-snug text-gold">
+      at minimum, for 20 years, KDC agreed
+    </span>
+  </div>
 
-          <p className="max-w-[48em] text-[15px] leading-relaxed text-ink-2 sm:text-[17px]">
-            <strong>What about schools?</strong> Public schools get their
-            local funding mainly through the county, not the City. How much
-            this project adds depends on the county’s tax terms with the
-            developer. Any county incentive would be the county’s
-            decision, made at its own public hearing.
-          </p>
+  <p className="min-w-0 flex-[999_1_420px] text-[17px] leading-relaxed">
+    Covers all City and County property taxes, so there are no tax breaks.
+    KDC has also agreed to $50 million for wastewater treatment plant
+    improvements and two $50 million payments to the City, one when
+    construction starts and one a year later.{" "}
+    <a
+      href="#money"
+      className="font-bold text-parchment underline underline-offset-4"
+    >
+      See the payments
+    </a>
+  </p>
+</div>
+
+    <p className="max-w-[48em] text-[17px] leading-relaxed text-ink-3">
+      <strong>What about schools?</strong> Public schools get their local funding mainly through the county. County property taxes are part of
+      the $87.5 million yearly minimum. How the county spends its share is
+      the county’s decision.
+    </p>
         </div>
       </section>
 
@@ -1318,7 +1945,7 @@ export default function ProjectPage() {
         </div>
       </section>
 
-            {/* Questions */}
+      {/* Questions */}
       <section
         id="questions"
         className="scroll-mt-28 py-14 sm:py-16 lg:py-[72px]"
@@ -1330,15 +1957,16 @@ export default function ProjectPage() {
             {questions.map((item) => (
               <details
                 key={item.question}
-                className="rounded-md border border-rule bg-white"
+                className="group rounded-md border border-rule bg-white"
               >
                 <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-[17px] font-extrabold text-forest marker:hidden sm:px-6 sm:text-[19px] [&::-webkit-details-marker]:hidden">
                   <span>{item.question}</span>
                   <span
                     aria-hidden="true"
-                    className="shrink-0 text-[25px] font-normal"
+                    className="shrink-0 text-[25px] font-normal leading-none"
                   >
-                    +
+                    <span className="inline group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">×</span>
                   </span>
                 </summary>
                 <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-2 sm:px-6 sm:text-[17px]">
