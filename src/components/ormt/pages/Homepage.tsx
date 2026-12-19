@@ -147,7 +147,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="text-[14px] text-on-forest-2"><a href="#s10" className="font-bold text-parchment underline underline-offset-4 hover:text-gold">Source</a> · <a href="#campus" className="font-bold text-parchment underline underline-offset-4 hover:text-gold">More about the campus</a></p>
+          <p className="text-[14px] text-on-forest-2"><a href="#sources" className="font-bold text-parchment underline underline-offset-4 hover:text-gold">Source</a> · <a href="#campus" className="font-bold text-parchment underline underline-offset-4 hover:text-gold">More about the campus</a></p>
         </div>
       </section>
 
