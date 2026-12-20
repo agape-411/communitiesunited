@@ -23,6 +23,7 @@ type Message = {
 
 const CONTACT = 'contact@rockymountonourterms.com'
 
+
 const approvedAnswers: ApprovedAnswer[] = [
   {
     question: 'Is this a done deal?',
@@ -60,13 +61,6 @@ const approvedAnswers: ApprovedAnswer[] = [
     linkText: 'See the tradeoffs',
   },
   {
-    question: 'What will it look like?',
-    keywords: 'look looks like design designed building buildings appearance ugly view views see lights lighting light buffer buffers trees screen screening height tall drawings rendering renderings plan',
-    answer: 'The final design waits on an operator, the company that would run the data centers. A concept based on KDC’s preliminary layout shows eight data center buildings around a central power plant, on about 170 acres of a site of about 1,100. KDC has agreed to sound limits at the property line and no water for cooling. We’re asking that most of the remaining land stay wooded, and for a concept site plan before the hearing.',
-    page: 'design',
-    linkText: 'See the concept design',
-  },
-  {
     question: 'How loud will it be?',
     keywords: 'noise noisy loud sound hum decibel decibels quiet hear night sleep',
     answer: 'Turbines and cooling equipment run day and night. KDC has agreed in writing and in principle to sound limits at the property line, with independent monitoring. We don’t have a published decibel figure yet. We’ll post it when it’s public.',
@@ -90,21 +84,21 @@ const approvedAnswers: ApprovedAnswer[] = [
   {
     question: 'How much money would the City get?',
     keywords: 'money revenue pay payment million millions dollars much city get paid fund funds',
-    answer: 'KDC has agreed to pay a minimum of $87.5 million a year for 20 years, covering all City and County property taxes. It has also agreed to $50 million for wastewater treatment plant improvements, $50 million when construction starts, and $50 million a year after that. None of it is binding until the final agreements are signed.',
+    answer: 'KDC has agreed to pay a minimum of $87.5 million a year for 20 years, covering all City and County property taxes. It has also agreed to $50 million for wastewater treatment plant improvements, $50 million after final approval, $50 million a year after that, and $36 million over the first three years for a new high school. None of it is binding until the final agreements are signed.',
     page: 'benefits',
     linkText: 'See the benefits',
   },
   {
     question: 'Does the developer get a tax break?',
     keywords: 'tax taxes break breaks abatement incentive incentives subsidy county exemption',
-    answer: 'No. KDC has agreed to pay a minimum of $87.5 million a year for 20 years, covering all City and County property taxes. North Carolina has a statewide sales tax exemption for qualifying data centers. That’s a state program, separate from this agreement.',
+    answer: 'No. The operator would pay full City and County property taxes. Like any large employer, it could earn a rebate only by meeting the existing terms that apply to all of them. Either way, the City and County would receive at least $87.5 million a year for 20 years. North Carolina also has a statewide sales tax exemption for qualifying data centers, a state program separate from this agreement.',
     page: 'different',
     linkText: 'How it’s different',
   },
   {
     question: 'What does it mean for schools?',
-    keywords: 'school schools students teachers education children kids',
-    answer: 'Public schools get their local funding mainly through the county. County property taxes are part of the $87.5 million yearly minimum KDC has agreed to. How the county spends its share is the county’s decision.',
+    keywords: 'school schools students teachers education children kids high',
+    answer: 'KDC has agreed to $36 million, $12 million a year for the first three years, only for building a new Rocky Mount high school and its campus. That’s in addition to the $87.5 million yearly minimum, which includes County property taxes that help fund public schools.',
     page: 'benefits',
     linkText: 'See the benefits',
   },
@@ -124,7 +118,7 @@ const approvedAnswers: ApprovedAnswer[] = [
   },
   {
     question: 'Who filed the application?',
-    keywords: 'who authorize authorization authorized city filing filed file application applicant conflict interest rezone rezoning itself',
+    keywords: 'who why city filing filed file application applicant authorize authorization authorized conflict interest rezone rezoning itself',
     answer: 'KDC filed it, with the City’s written authorization as landowner. Under state law, a conditional zoning district has to be requested by the property’s owner. City Council decides only after public hearings.',
     page: 'decision',
     linkText: 'How it’s decided',
@@ -193,6 +187,7 @@ const approvedAnswers: ApprovedAnswer[] = [
     linkText: 'Privacy',
   },
 ]
+
 
 const stopWords = new Set(
   'a an and are be been being can could did do does for from had has have how i if in is it its just me my of on or our shall should so some than that the their them then there these they this to up us was we were what when where which who why will with would you your tell please going know want any whats wheres hows whos whens im ill theyre dont doesnt isnt wont cant'.split(' '),

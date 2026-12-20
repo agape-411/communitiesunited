@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import SignUpForm from "../SignUpForm";
 
@@ -206,18 +207,30 @@ export default function GetInvolvedPage() {
         className="scroll-mt-[110px] bg-forest py-20 pb-24 text-parchment"
       >
         <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-9 px-6">
-          <div className="flex max-w-[760px] flex-col gap-3">
-            <div className="font-mono text-[14px] font-semibold uppercase tracking-[0.14em] text-gold">
-              How to speak at a hearing
-            </div>
+          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+  <div className="flex min-w-0 flex-col gap-3">
+    <div className="font-mono text-[14px] font-semibold uppercase tracking-[0.14em] text-gold">
+      How to speak at a hearing
+    </div>
 
-            <h2
-              id="speak-heading"
-              className="text-[clamp(28px,3.2vw,38px)] font-black leading-[1.08] font-black text-parchment"
-            >
-              A few minutes at the microphone can move a vote.
-            </h2>
-          </div>
+    <h2
+      id="speak-heading"
+      className="text-[clamp(28px,3.2vw,38px)] font-black leading-[1.08] text-parchment"
+    >
+      A few minutes at the microphone can move a vote.
+    </h2>
+  </div>
+
+  <figure className="relative min-w-0 aspect-[16/10] w-full overflow-hidden rounded-md border border-forest-line">
+    <Image
+      src="/images/rocky-mount-town-hall.png"
+      alt="Residents attending a public town hall meeting about the proposed Rocky Mount data center."
+      fill
+      sizes="(min-width: 1024px) 60vw, 100vw"
+      className="object-cover"
+    />
+  </figure>
+</div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div className="flex flex-col gap-2.5 rounded-md border border-forest-line p-6">

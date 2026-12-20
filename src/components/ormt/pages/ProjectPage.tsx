@@ -1486,8 +1486,7 @@ export default function ProjectPage() {
                 A year, at minimum, for 20 years
               </h3>
               <p className='mt-3 text-[15px] leading-relaxed text-on-forest-2'>
-                Covers all City and County property taxes. That is at least
-                $1.75 billion over 20 years. No tax breaks.
+                No special treatment: full taxes, same rules as every large business. That&apos;s at least $1.75 billion over 20 years.
               </p>
             </article>
             <article className='rounded-md border border-forest-line bg-[#244735] p-5 sm:p-7'>
@@ -1496,10 +1495,10 @@ export default function ProjectPage() {
                 $50 million
               </p>
               <h3 className='mt-2 font-display text-[20px] font-bold text-parchment'>
-                Wastewater treatment plant
+                for the wastewater treatment plant
               </h3>
               <p className='mt-3 text-[15px] leading-relaxed text-on-forest-2'>
-                For improvements and modernization of the City’s wastewater
+                To improve and modernize the City’s wastewater
                 treatment plant.
               </p>
             </article>
@@ -1509,10 +1508,10 @@ export default function ProjectPage() {
                 $50 million
               </p>
               <h3 className='mt-2 font-display text-[20px] font-bold text-parchment'>
-                When construction starts
+                after final approval
               </h3>
               <p className='mt-3 text-[15px] leading-relaxed text-on-forest-2'>
-                Paid to the City at the start of construction.
+                Paid to the City once the project recieves final approval.
               </p>
             </article>
             <article className='rounded-md border border-forest-line bg-[#244735] p-5 sm:p-7'>
@@ -1521,11 +1520,22 @@ export default function ProjectPage() {
                 $50 million
               </p>
               <h3 className='mt-2 font-display text-[20px] font-bold text-parchment'>
-                One year after construction starts
+                one year later
               </h3>
               <p className='mt-3 text-[15px] leading-relaxed text-on-forest-2'>
-                Paid to the City on the first anniversary of the start of
-                construction.
+                Paid to the City on the first anniversary of final approval.
+              </p>
+            </article>
+            <article className='rounded-md border border-forest-line bg-[#244735] p-5 sm:p-7'>
+              <StatusTag agreed>KDC agreed</StatusTag>
+              <p className='mt-4 font-display text-[clamp(34px,4vw,48px)] font-black leading-none text-gold'>
+                $36 million
+              </p>
+              <h3 className='mt-2 font-display text-[20px] font-bold text-parchment'>
+                for a new high school
+              </h3>
+              <p className='mt-3 text-[15px] leading-relaxed text-on-forest-2'>
+                $12 million a year for the first three years, only for building a new Rocky Mount high school and its campus.
               </p>
             </article>
           </div>

@@ -24,10 +24,11 @@ const campusTranscript = [
 ];
 
 const payments = [
-  { amount: "$87.5 million", timing: "a year, at minimum, for 20 years", description: "Covers all City and County property taxes. That’s at least $1.75 billion over 20 years. No tax breaks.", featured: true },
+  { amount: "$87.5 million", timing: "a year, at minimum, for 20 years", description: "No special treatment: full taxes, same rules as every large business. That's at least $1.75 billion over 20 years.", featured: true },
   { amount: "$50 million", timing: "for the wastewater treatment plant", description: "To improve and modernize the City’s wastewater treatment plant." },
-  { amount: "$50 million", timing: "when construction starts", description: "Paid to the City at the start of construction." },
-  { amount: "$50 million", timing: "one year later", description: "Paid to the City on the first anniversary of the start of construction." },
+  { amount: "$50 million", timing: "after final approval", description: "Paid to the City once the project recieves final approval." },
+  { amount: "$50 million", timing: "one year later", description: "Paid to the City on the first anniversary of final approval." },
+  { amount: "$36 million", timing: "for a new high school", description: "$12 million a year for the first three years, only for building a new Rocky Mount high school and its campus." },
 ];
 
 function Eyebrow({ children }: { children: ReactNode }) {
