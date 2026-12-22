@@ -1529,13 +1529,13 @@ export default function ProjectPage() {
             <article className='rounded-md border border-forest-line bg-[#244735] p-5 sm:p-7'>
               <StatusTag agreed>KDC agreed</StatusTag>
               <p className='mt-4 font-display text-[clamp(34px,4vw,48px)] font-black leading-none text-gold'>
-                $36 million
+                $37.5 million
               </p>
               <h3 className='mt-2 font-display text-[20px] font-bold text-parchment'>
                 for a new high school
               </h3>
               <p className='mt-3 text-[15px] leading-relaxed text-on-forest-2'>
-                $12 million a year for the first three years, only for building a new Rocky Mount high school and its campus.
+                $12.5 million a year for the first three years, only for building a new Rocky Mount high school and its campus.
               </p>
             </article>
           </div>
