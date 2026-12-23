@@ -79,12 +79,19 @@ export default function AboutPage() {
               </dt>
 
               <dd className="max-w-[52em] text-[17px] leading-[1.65] text-ink-2 sm:text-[18px]">
-                Garvey Labs, a national advisory firm that works at the
-                intersection of data center and energy development, community
-                economic strategy, and infrastructure civic engagement —
-                helping communities compete for and shape participation in
-                these economies on terms that build long-term local value.
-              </dd>
+                  <a
+                    href="https://www.garveylabs.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-forest underline underline-offset-4 hover:text-gold-deep"
+                  >
+                    Garvey Labs
+                  </a>
+                  , a national advisory firm that works at the intersection of data center
+                  and energy development, community economic strategy, and infrastructure
+                  civic engagement — helping communities compete for and shape participation
+                  in these economies on terms that build long-term local value.
+                </dd>
             </div>
 
             {facts.map((fact) => (
